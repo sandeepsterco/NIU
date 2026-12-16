@@ -1,0 +1,219 @@
+.campus_life {
+  padding-top: 18rem;
+  overflow: hidden;
+}
+.campus_life .heading_grid {
+  display: grid;
+  grid-template-columns: 560fr 481fr;
+  grid-gap: 36rem;
+  margin-bottom: 6rem;
+}
+.campus_life .life_heading h5 span {
+  display: block;
+}
+.campus_life .life_heading blockquote {
+  margin-block: 4rem 5.3rem;
+}
+.campus_life .life_heading .load_more {
+  margin-inline: inherit;
+}
+.campus_life .life_heading .load_more p {
+  border-color: var(--color_46);
+}
+.campus_life .life_fact {
+  padding-right: 2rem;
+}
+.campus_life .life_fact .fact_wrap {
+  display: flex;
+  justify-content: space-between;
+}
+.campus_life .life_fact p {
+  line-height: 1.61;
+}
+.campus_life .life_fact .fact_wrap p {
+  line-height: 1.3;
+}
+.campus_life .life_fact .fact_wrap:has(+ p) {
+  margin-bottom: 4.5rem;
+}
+.campus_life .life_fact .counter {
+  font: var(--font50);
+  letter-spacing: -0.15rem;
+  font-family: var(--dmsans);
+  font-weight: var(--font_medium);
+  color: var(--color_46);
+}
+.campus_life .life_fact .counter sup {
+  font: var(--font28);
+  letter-spacing: -0.112rem;
+  font-family: var(--poppins);
+  font-weight: var(--font_normal);
+  color: var(--color_46);
+  top: -2.9rem;
+}
+.campus_life .life_fact .counter p {
+  font: var(--font16);
+  font-family: var(--dmsans);
+  color: var(--color_black);
+  font-weight: var(--font_normal);
+}
+.campus_wrapper .campus_item > figure {
+  display: grid;
+  position: relative;
+  height: 100%;
+}
+.campus_wrapper .campus_item > figure > img {
+  width: 100%;
+  object-fit: cover;
+  height: 100%;
+}
+.campus_wrapper .campus_item > figure::before {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 31.4%;
+  background: linear-gradient(
+    0deg,
+    rgb(0 0 0 / 70%) 0%,
+    rgba(237, 221, 83, 0) 100%
+  );
+  content: "";
+}
+.campus_wrapper .campus_item > figure > * {
+  grid-area: 1/1;
+}
+.campus_wrapper .campus_item > figure figcaption .container {
+  height: 100%;
+}
+.campus_wrapper .campus_item > figure figcaption {
+  width: 100%;
+  height: 100%;
+  padding-block: 7.7rem 14rem;
+  position: relative;
+}
+.campus_wrapper .caption_grid {
+  display: grid;
+  grid-template-columns: 43.7rem auto;
+  height: 100%;
+}
+.campus_wrapper .caption {
+  width: 100%;
+  height: 100%;
+  border-right: 0.1rem solid var(--color_white);
+  padding-right: 15.7rem;
+}
+.campus_wrapper .caption h5 {
+  font: var(--font30);
+  font-family: var(--dmsans);
+  color: var(--color_white);
+  font-weight: var(--font_600);
+  margin-bottom: 4rem;
+}
+.campus_wrapper .caption p {
+  font: var(--font16);
+  font-family: var(--dmsans);
+  color: var(--color_white);
+  font-weight: var(--font_normal);
+  line-height: 1.61;
+}
+.campus_wrapper .caption_menu {
+  margin-top: auto;
+  max-width: 50rem;
+  padding-left: 4.1rem;
+}
+.campus_wrapper .caption_menu ul {
+  display: grid;
+  grid-column-gap: 10.3rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+.campus_wrapper .caption_menu ul li a {
+  font: var(--font18);
+  font-family: var(--dmsans);
+  color: var(--color_white);
+  font-weight: var(--font_600);
+  padding-block: 1rem;
+  border-bottom: 0.1rem dashed var(--color_29);
+  display: inline-flex;
+}
+.campus_wrapper .caption_menu ul li a:hover {
+  color: var(--color_42);
+}
+@media (max-width: 2150px) {
+  .campus_wrapper .campus_item > figure figcaption {
+    padding-block: 7.7rem 17rem;
+  }
+} /*-----2150px-end----------*/
+@media (max-width: 1750px) {
+  .campus_life {
+    padding-top: 15rem;
+  }
+  .campus_life .life_heading blockquote {
+    margin-block: 1.6rem 1.6rem;
+  }
+  .campus_life .heading_grid {
+    grid-template-columns: 505fr 481fr;
+    grid-gap: 17.8rem;
+  }
+  .campus_life .life_heading .load_more p {
+    border-color: var(--color_62);
+  }
+  .campus_life .life_fact .counter sup {
+    top: -1.4rem;
+  }
+  .campus_life .life_fact .fact_wrap:has(+ p) {
+    margin-bottom: 2.6rem;
+  }
+  .campus_life .life_fact p {
+    font: var(--font14_new);
+    font-weight: var(--font_normal);
+  }
+  .campus_life .life_fact .fact_wrap p {
+    font-weight: var(--font_normal);
+    font: var(--font14);
+  }
+  .campus_life .life_fact {
+    padding-right: 1rem;
+  }
+  .campus_wrapper .caption {
+    padding-right: 5.6rem;
+  }
+  .campus_wrapper .caption h5 {
+    margin-bottom: 1.5rem;
+  }
+  .campus_wrapper .caption_menu ul {
+    grid-column-gap: 6.2rem;
+  }
+  .campus_wrapper .caption_grid {
+    grid-template-columns: 26.7rem auto;
+    height: 100%;
+    max-width: 66%;
+  }
+  .campus_wrapper .campus_item > figure figcaption {
+    padding-block: 4.2rem 3.2rem;
+  }
+  .campus_wrapper .caption_menu {
+    max-width: 33rem;
+    padding-left: 2.2rem;
+  }
+  .campus_wrapper .caption_menu ul li a {
+    font: var(--font14_new);
+    font-weight: var(--font_normal);
+    padding-block: 0.8rem;
+  }
+} /*-----1750px-end----------*/
+@media (max-width: 1399px) {
+} /*-----1399px-end----------*/
+@media (max-width: 1280px) {
+} /*-----1280px-end----------*/
+@media (max-width: 1199px) {
+} /*-----1199px-end----------*/
+@media (max-width: 991px) {
+} /*-----991px-end----------*/
+@media (max-width: 767px) {
+} /*-----767px-end----------*/
+@media (max-width: 575px) {
+} /*-----575px-end----------*/
+@media (max-width: 350px) {
+} /*-----350px-end----------*/
+/*----campus_life-css-end----*/
