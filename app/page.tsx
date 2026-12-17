@@ -47,7 +47,7 @@ export default async function Home() {
   }
 
   return (
-    <MainWrapper>
+    <>
       <HeroBanner data={heroSlides}  />
       <ProgramsStrip />
       <HomeAchievements />
@@ -60,6 +60,6 @@ export default async function Home() {
       <HomeAlumni />
       <HomeHappenings />
       <HomeSocialWall />
-    </MainWrapper>
+    </>
   );
 }

@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import { DM_Sans, Poppins } from "next/font/google";
 import RouteProgress from "@/components/loader/RouteProgress";
 import Header from "@/components/layouts/header/Header";
-import "./globals.css";
 import Footer from "@/components/layouts/footer/Footer";
+import SmoothScroll from "@/lib/SmoothScroll";
+import '@/styles/globals.css';
+import MainWrapper from "@/components/layouts/MainWrapper";
 
 const poppins = Poppins({
   weight: ["400", "500", "600", "700"],
-  subsets:['latin'],
+  subsets: ["latin"],
   variable: "--poppins",
   display: "swap",
-})
+});
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -25,15 +27,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-    >
-      
+    <html lang="en">
       <body className={`${dmSans.variable} ${poppins.variable}`}>
-        <RouteProgress />
-        <Header />
+        <SmoothScroll>
+          <RouteProgress />
+          <MainWrapper>
+          <Header />
           {children}
           <Footer />
+          </MainWrapper>
+        </SmoothScroll>
       </body>
     </html>
   );

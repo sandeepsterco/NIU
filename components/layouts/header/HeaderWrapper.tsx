@@ -1,18 +1,21 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useLayoutEffect, useState } from "react"
 
 export default function HeaderWrapper({children}:{children:React.ReactNode}){
     const [sticky, setSticky] = useState(false);
 
-    useEffect(()=>{
-        const handleScroll = ()=>setSticky(window.scrollY > 0);
+    useLayoutEffect(()=>{
+        const handleScroll = ()=>{
+            const top = window.scrollY || document.body.scrollTop;
+            setSticky(top > 0);
+        };
 
         handleScroll();
 
-        window.addEventListener('scroll', handleScroll, { passive: true })
+        document.addEventListener('scroll', handleScroll, { passive: true })
 
-        return()=>window.removeEventListener("scroll", handleScroll);
+        return()=>document.removeEventListener("scroll", handleScroll);
     }, [])
 
     return(

@@ -8,6 +8,7 @@ import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import "swiper/css/effect-fade";
 import "swiper/css/pagination";
+import Link from "next/link";
 
 export type HeroSlide = {
   desktopImage: string;
@@ -15,12 +16,16 @@ export type HeroSlide = {
   alt: string;
   heading: string;
   description?: string;
+  date?: string;
+  category?: string;
+  link?: string;
 };
 
 type HeroSliderProps = {
   slides: HeroSlide[];
-  className?: string; // home_slide, soet_slider, depcse_slider
+  className?: string;
   delay?: number;
+  variant?: "home" | "news";
 };
 
 const RADIUS = 14;
@@ -30,6 +35,7 @@ export default function HeroSlider({
   slides,
   className = "home_slide",
   delay = 7000,
+  variant = "home",
 }: HeroSliderProps) {
   
   const paginationClass = `pagination-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
@@ -75,7 +81,7 @@ export default function HeroSlider({
       onAutoplayTimeLeft={updateRing}
     >
       {slides.map((slide, index) => (
-        <SwiperSlide key={slide.desktopImage}>
+        <SwiperSlide key={`${slide.heading}-${index}`}>
           <picture>
             <source media="(min-width:992px)" srcSet={slide.desktopImage} />
             <img
@@ -85,12 +91,30 @@ export default function HeroSlider({
               fetchPriority={index === 0 ? "high" : "auto"}
             />
           </picture>
+
           <div className="caption_wrap">
-            <div className="container-lg">
-              <div className="caption">
-                <div className="heading">{slide.heading}</div>
-                {slide.description && <p>{slide.description}</p>}
-              </div>
+            <div className={variant === "news" ? "container" : "container-lg"}>
+              {variant === "news" ? (
+                <div className="col-lg-3">
+                  <div className="caption">
+                    <div className="date">
+                      <time>{slide.date}</time>
+                      <span>{slide.category}</span>
+                    </div>
+                    <div className="heading">{slide.heading}</div>
+                    {slide.link && (
+                      <div className="read_more">
+                        <Link href={slide.link}>Know More</Link>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className="caption">
+                  <div className="heading">{slide.heading}</div>
+                  {slide.description && <p>{slide.description}</p>}
+                </div>
+              )}
             </div>
           </div>
         </SwiperSlide>
