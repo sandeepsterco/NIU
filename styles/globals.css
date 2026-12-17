@@ -59,6 +59,11 @@
     transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
 }
 
+button{
+  cursor: pointer;
+  border:none;
+}
+
 /* DONT REPLACE */
 
 

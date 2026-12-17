@@ -11,10 +11,10 @@ import "swiper/css/pagination";
 import Link from "next/link";
 
 export type HeroSlide = {
-  desktopImage: string;
-  mobileImage: string;
-  alt: string;
-  heading: string;
+  desktopimage: string;
+  mobileimage: string;
+  imagealt: string;
+  title: string;
   description?: string;
   date?: string;
   category?: string;
@@ -52,7 +52,7 @@ export default function HeroSlider({
     const circle = swiper.pagination.bullets?.[swiper.realIndex]?.querySelector<SVGCircleElement>(
       ".progress-ring__circle"
     );
-    // progress goes from 1 to 0
+    
     if (circle) circle.style.strokeDashoffset = `${CIRCUMFERENCE * progress}`;
   };
 
@@ -81,12 +81,12 @@ export default function HeroSlider({
       onAutoplayTimeLeft={updateRing}
     >
       {slides.map((slide, index) => (
-        <SwiperSlide key={`${slide.heading}-${index}`}>
+        <SwiperSlide key={`${slide.title}-${index}`}>
           <picture>
-            <source media="(min-width:992px)" srcSet={slide.desktopImage} />
+            <source media="(min-width:992px)" srcSet={slide.desktopimage || '/images/placeholder/banner.webp'} />
             <img
-              src={slide.mobileImage}
-              alt={slide.alt}
+              src={slide.mobileimage || '/images/placeholder/banner-mobile.webp'}
+              alt={slide.imagealt || 'banner image'}
               className="img-fluid w-100"
               fetchPriority={index === 0 ? "high" : "auto"}
             />
@@ -101,7 +101,7 @@ export default function HeroSlider({
                       <time>{slide.date}</time>
                       <span>{slide.category}</span>
                     </div>
-                    <div className="heading">{slide.heading}</div>
+                    <div className="heading">{slide.title}</div>
                     {slide.link && (
                       <div className="read_more">
                         <Link href={slide.link}>Know More</Link>
@@ -111,7 +111,7 @@ export default function HeroSlider({
                 </div>
               ) : (
                 <div className="caption">
-                  <div className="heading">{slide.heading}</div>
+                  <div className="heading">{slide.title}</div>
                   {slide.description && <p>{slide.description}</p>}
                 </div>
               )}

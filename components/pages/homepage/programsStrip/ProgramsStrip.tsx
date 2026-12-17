@@ -1,6 +1,13 @@
+import Link from 'next/link';
 import './programsStrip.css'
+import { APPLY_NOW } from '@/config/config';
 
-export default function ProgramsStrip() {
+interface IInfo{
+  count:string;
+  title:string;
+}
+
+export default function ProgramsStrip({data}:{data:IInfo[]}) {
   return (
     <section className="exp_program">
       <div className="container-md" data-aos="fade-up" data-aos-duration="800">
@@ -68,48 +75,26 @@ export default function ProgramsStrip() {
             </div>
           </li>
           <li>
-            <a href="#" className="btn_hovefct">
+            <Link href={APPLY_NOW || '/'} className="btn_hovefct">
               Apply For 2027
-            </a>
+            </Link>
           </li>
         </ul>
-        <ul className="pgfact">
-          <li>
-            <div className="counter" data-count="10" data-target="15">
-              <span className="num">15</span>
-              <sup>+</sup>
-            </div>
-            <p>
-              Years of Institutional <span>Excellence</span>
-            </p>
-          </li>
-          <li>
-            <div className="counter" data-count="10" data-target="65">
-              <span className="num">65</span>
-              <sup>+</sup>
-            </div>
-            <p>
-              Countries <span>Student Diversity</span>
-            </p>
-          </li>
-          <li>
-            <div className="counter" data-count="10" data-target="14">
-              <span className="num">14</span>
-            </div>
-            <p>
-              Schools a diverse <span>academic ecosystem</span>
-            </p>
-          </li>
-          <li>
-            <div className="counter" data-count="10" data-target="100">
-              <span className="num">100</span>
-              <sup>+</sup>
-            </div>
-            <p>
-              Programmes Diverse <span>opportunities to learn</span>
-            </p>
-          </li>
-        </ul>
+
+        {data?.length > 0 && (
+          <ul className="pgfact">
+            {data.map((item, idx)=>(
+               <li key={idx}>
+                  <div className="counter" data-count="10" data-target="15" dangerouslySetInnerHTML={{__html:item.count}} />
+                  <p>
+                    Years of Institutional <span>Excellence</span>
+                  </p>
+              </li>
+            ))}
+           
+          </ul>
+        )}
+        
       </div>
     </section>
   );

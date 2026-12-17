@@ -1,4 +1,5 @@
 
+import SiteDown from "@/components/common/siteDown/SiteDown";
 import HeroSlider from "@/components/common/sliders/heroSlider/HeroSlider";
 import MainWrapper from "@/components/layouts/MainWrapper";
 import HomeAboutNIU from "@/components/pages/homepage/aboutNIU/HomeAboutNIU";
@@ -16,23 +17,6 @@ import HomeWhyChoose from "@/components/pages/homepage/whyChoose/HomeWhyChoose";
 import apiFetch from "@/lib/api";
 import { cache } from "react";
 
-const heroSlides = [
-  {
-    desktopImage: "/images/homepage/hero/hmslide-desk1.webp",
-    mobileImage: "/images/homepage/hero/hmslide-mobile1.webp",
-    alt: "hero banner",
-    heading: "Your Future Begins Here",
-    description: "Discover new opportunities, build your skills",
-  },
-  {
-    desktopImage: "/images/homepage/hero/hmslide-desk2.webp",
-    mobileImage: "/images/homepage/hero/hmslide-mobile2.webp",
-    alt: "hero banner",
-    heading: "Your Future Begins Here-2",
-    description: "Discover new opportunities, build your skills",
-  },
-];
-
 const getHomeData = cache(async () => {
   return await apiFetch(`home-page`);
 })
@@ -40,16 +24,17 @@ const getHomeData = cache(async () => {
 export default async function Home() {
   const { data, error } = await getHomeData();
 
-  if (!data) {
-    return <div className="min-h-[100vh] flex items-center justify-center">
-      <h1 className="md:!text-[5rem] !text-[2rem] md:!font-bold !font-normal">Something wrong...</h1>
-    </div>
+  if (error || !data.status) {
+    return <SiteDown />
   }
+
+  const {banner, rank_section, program, why_choose_us, collaboration, placements, research, experience_the_university, alumni, happenings, social_wall, f_a_q} = data?.data;
+  const {placements:modularPlacements, research:modularResearch, ['news-events']:modularNewsEvents, ['social-wall']:modularSocialWall, faqs:modularFAQ, degree:modularPrograms, alumni:modularAlumni} = data?.modular;
 
   return (
     <>
-      <HeroBanner data={heroSlides}  />
-      <ProgramsStrip />
+      <HeroBanner data={data?.data?.banners?.bannergroup ?? []}  />
+      <ProgramsStrip data={data?.data?.program_info?.infogroup ?? []} />
       <HomeAchievements />
       <HomeStudy />
       <HomePlacements />

@@ -2,6 +2,7 @@ import Link from "next/link";
 import './header.css'
 import SideMenu from "./sideMenu/SideMenu";
 import HeaderWrapper from "./HeaderWrapper";
+import { BASE_URL } from "@/config/config";
 
 export default async function Header() {
   // const [{ data: headerResponse }, { data: sidebarResponse }] =
@@ -14,7 +15,7 @@ export default async function Header() {
     <HeaderWrapper>
       <div className="container-fluid">
         <div className="navbar-brand">
-          <a href="index.php" className="main_logo">
+          <Link href={BASE_URL || '/'} className="main_logo">
             <img
               src="/images/niu-logo.webp"
               className="img-fluid color_logo"
@@ -27,8 +28,8 @@ export default async function Header() {
               alt="Noida International University"
               fetchPriority="high"
             />
-          </a>
-          <a href="#0" className="nac_logo">
+          </Link>
+          <Link href={BASE_URL || '/'} className="nac_logo">
             <img
               src="/images/header-naac-logo.webp"
               className="img-fluid color_logo"
@@ -39,7 +40,7 @@ export default async function Header() {
               className="img-fluid white_logo"
               alt="naac logo"
             />
-          </a>
+          </Link>
         </div>
         <ul className="navbar_nav">
           <li className="nav-item">

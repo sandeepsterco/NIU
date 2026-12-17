@@ -1,0 +1,17 @@
+.site_down{
+    min-height: calc(100vh - 38.3rem);
+    padding: 6rem 1.5rem;
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.site_down h1{
+    margin-bottom: 1rem;
+}
+
+.site_down p{
+    margin-bottom: 3rem;
+}

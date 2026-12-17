@@ -2,10 +2,10 @@ import HeroSlider from "@/components/common/sliders/heroSlider/HeroSlider";
 import './heroBanner.css'
 
 interface ISlide{
-    desktopImage:string;
-    mobileImage:string;
-    alt:string;
-    heading:string;
+    desktopimage:string;
+    mobileimage:string;
+    imagealt:string;
+    title:string;
     description:string;
 }
 
