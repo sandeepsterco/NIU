@@ -1,14 +1,20 @@
 import Link from "next/link";
-import './header.css'
 import SideMenu from "./sideMenu/SideMenu";
 import HeaderWrapper from "./HeaderWrapper";
 import { BASE_URL } from "@/config/config";
+import apiFetch from "@/lib/api";
+import type { IHeaderData } from "@/types";
+import './header.css'
+
+const getHref = (item: IHeaderData) => item.overwrite_url || `/${item.slug}`;
+
+const getTarget = (item: IHeaderData) =>
+  item.target_blank ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
 export default async function Header() {
-  // const [{ data: headerResponse }, { data: sidebarResponse }] =
-  //   await Promise.all([apiFetch(`header`), apiFetch(`sidebar`)]);
+  const [{ data: headerResponse }] = await Promise.all([apiFetch(`header`)]);
 
-  // const headerData = (headerResponse as HeaderResponse)?.header ?? [];
+  const headerData = (headerResponse?.header as IHeaderData[]) ?? [];
   // const sidebarData = (sidebarResponse as SidebarResponse)?.sidebar ?? [];
 
   return (
@@ -43,143 +49,68 @@ export default async function Header() {
           </Link>
         </div>
         <ul className="navbar_nav">
-          <li className="nav-item">
-            <a className="nav-link" href="#0">
-              Academics
-            </a>
-          </li>
-          <li className="nav-item">
-            <a className="nav-link" href="#0">
-              Programs
-            </a>
-          </li>
-          <li className="nav-item">
-            <a className="nav-link" href="#0">
-              Research
-            </a>
-          </li>
-          <li className="nav-item">
-            <a className="nav-link" href="#0">
-              Campus Life
-            </a>
-          </li>
-          <li className="nav-item">
-            <a className="nav-link" href="#0">
-              Placements
-            </a>
-          </li>
-          <li className="nav-item admison_menu">
-            <a className="nav-link" href="#0">
-              Admission
-            </a>
-            <div className="admsion_wrap">
-              <figure>
-                <img
-                  src="/images/header/adm-menubg.webp"
-                  alt="adm bg image"
-                  className="img-fluid w-100"
-                />
-                <figcaption>
-                  <div className="top_menu">
-                    <div className="heading">
-                      Begin Your <span>Journey at NIU</span>
-                    </div>
-                    <ul className="adm_menu">
-                      <li>
-                        <a href="#0">
-                          <p> Overview </p>
-                          <img src="/images/icons/left-errow.svg" alt="icon" />
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#0">
-                          <p> Hostel Fee and Policies </p>
-                          <img src="/images/icons/left-errow.svg" alt="icon" />
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#0">
-                          <p>
-                            {" "}
-                            Scholarship & <span>Financial Assistance</span>{" "}
-                          </p>
-                          <img src="/images/icons/left-errow.svg" alt="icon" />
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#0">
-                          <p>
-                            {" "}
-                            Transport Fee and <span>Policies</span>{" "}
-                          </p>
-                          <img src="/images/icons/left-errow.svg" alt="icon" />
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#0">
-                          <p>
-                            {" "}
-                            Course, Eligibility &{" "}
-                            <span>Fee Structure</span>{" "}
-                          </p>
-                          <img src="/images/icons/left-errow.svg" alt="icon" />
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#0">
-                          <p>
-                            {" "}
-                            Admission Document <span>& Undertaking</span>{" "}
-                          </p>
-                          <img src="/images/icons/left-errow.svg" alt="icon" />
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#0">
-                          <p> International Admission </p>
-                          <img src="/images/icons/left-errow.svg" alt="icon" />
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#0">
-                          <p> FAQ </p>
-                          <img src="/images/icons/left-errow.svg" alt="icon" />
-                        </a>
-                      </li>
-                    </ul>
-                    <ul className="btn_group">
-                      <li>
-                        <a href="#0" className="btn_hovefct aply_btn">
-                          Apply For 2027
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#0" className="btn_hovefct pdf_btn">
-                          <img src="/images/icons/pdf-icon.webp" alt="icon" /> Download
-                          Brochure{" "}
-                        </a>
-                      </li>
-                    </ul>
+  {headerData.map((item) => {
+    const hasChildren = item.children?.length > 0;
+
+    return (
+      <li key={item.slug} className={`nav-item${hasChildren ? " admison_menu" : ""}`}>
+        <Link className="nav-link" href={getHref(item)} {...getTarget(item)}>
+          {item.title}
+        </Link>
+
+        {hasChildren && (
+          <div className="admsion_wrap">
+            <figure>
+              <img
+                src="/images/header/adm-menubg.webp"
+                alt="adm bg image"
+                className="img-fluid w-100"
+              />
+              <figcaption>
+                <div className="top_menu">
+                  <div className="heading">
+                    Begin Your <span>Journey at NIU</span>
                   </div>
-                  <ul className="botm_menu">
+
+                  <ul className="adm_menu">
+                    {item.children.map((child) => (
+                      <li key={child.slug}>
+                        <Link href={getHref(child)} {...getTarget(child)}>
+                          <p dangerouslySetInnerHTML={{ __html: child.title }} />
+                          <img src="/images/icons/left-errow.svg" alt="icon" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Static for now */}
+                  <ul className="btn_group">
                     <li>
-                      <a href="#">Admission Process</a>
+                      <a href="#0" className="btn_hovefct aply_btn">Apply For 2027</a>
                     </li>
                     <li>
-                      <a href="#">Apply for CUET counselling</a>
-                    </li>
-                    <li>
-                      <a href="#">Student Reporting</a>
-                    </li>
-                    <li>
-                      <a href="#">Guidelines & Policies</a>
+                      <a href="#0" className="btn_hovefct pdf_btn">
+                        <img src="/images/icons/pdf-icon.webp" alt="icon" /> Download Brochure{" "}
+                      </a>
                     </li>
                   </ul>
-                </figcaption>
-              </figure>
-            </div>
-          </li>
-        </ul>
+                </div>
+
+                {/* Static for now */}
+                <ul className="botm_menu">
+                  <li><a href="#">Admission Process</a></li>
+                  <li><a href="#">Apply for CUET counselling</a></li>
+                  <li><a href="#">Student Reporting</a></li>
+                  <li><a href="#">Guidelines & Policies</a></li>
+                </ul>
+              </figcaption>
+            </figure>
+          </div>
+        )}
+      </li>
+    );
+  })}
+</ul>
         <div className="hembugrside_menu">
           <div className="close_icon">
             <svg

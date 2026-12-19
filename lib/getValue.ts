@@ -1,6 +1,8 @@
 import { cache } from "react";
 import apiFetch from "@/lib/api";
 
+export type InfoMap = Record<string, InfoValue>;
+
 export type InfoValue = {
   value: string | null;
   image: string | null;
@@ -25,3 +27,18 @@ export async function getValue(key: string): Promise<InfoValue | null> {
   }
   return null;
 }
+
+export const getAllInfo = cache(async (): Promise<InfoMap> => {
+  const items = await getInfo();
+
+  return Object.fromEntries(
+    items.map((item) => [
+      item.key,
+      {
+        value: item.value ?? null,
+        image: item.image ?? null,
+        url: item.url ?? null,
+      },
+    ])
+  );
+});

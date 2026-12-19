@@ -51,3 +51,23 @@ export interface IHappening{
   subtitle:string;
   btnlink:string;
 }
+
+export interface IHeaderData {
+  title: string;
+  slug: string;
+  overwrite_url: string | null;
+  target_blank: number;
+  children: IHeaderData[];
+}
+
+export interface IFooterLink {
+  title: string;
+  slug: string;
+  overwrite_url: string | null;
+  target_blank: number;
+  display_order: number;
+}
+
+export interface IFooterData extends IFooterLink {
+  children: IFooterLink[];
+}

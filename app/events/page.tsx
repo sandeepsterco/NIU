@@ -31,19 +31,19 @@ const tabs = [
 
 const slides: HeroSlide[] = [
     {
-        desktopImage: '/images/events/gallery_banner1.webp',
-        mobileImage: '/images/events/hmslide-mobile1.webp',
-        alt: 'NIU expert talk',
-        heading: 'NIU Hosts Expert Talks on Emerging Industry Trends',
+        desktopimage: '/images/events/gallery_banner1.webp',
+        mobileimage: '/images/events/hmslide-mobile1.webp',
+        imagealt: 'NIU expert talk',
+        title: 'NIU Hosts Expert Talks on Emerging Industry Trends',
         date: '01.Jan.2026',
         category: 'Event',
         link: '#',
     },
     {
-        desktopImage: '/images/events/gallery_banner1.webp',
-        mobileImage: '/images/events/hmslide-mobile2.webp',
-        alt: 'NIU expert talk',
-        heading: 'NIU Hosts Expert Talks on Emerging Industry Trends-2',
+        desktopimage: '/images/events/gallery_banner1.webp',
+        mobileimage: '/images/events/hmslide-mobile2.webp',
+        imagealt: 'NIU expert talk',
+        title: 'NIU Hosts Expert Talks on Emerging Industry Trends-2',
         date: '01.Jan.2026',
         category: 'Event',
         link: '#',

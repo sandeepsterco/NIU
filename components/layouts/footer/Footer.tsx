@@ -1,6 +1,20 @@
+import apiFetch from "@/lib/api";
+import type { IFooterData } from "@/types";
 import "./footer.css";
+import Link from "next/link";
+import { getMenuHref, getMenuTarget } from "@/lib/menu";
+import { getAllInfo } from "@/lib/getValue";
 
-export default function Footer() {
+const MAIN_LINK_GROUPS = ["about-niu", "quick-links"];
+
+export default async function Footer() {
+  const [{ data: footerResponse }, info] = await Promise.all([
+    apiFetch(`footer`),
+    getAllInfo()
+  ]);
+
+  const footerData = (footerResponse?.footer as IFooterData[]) ?? [];
+
   return (
     <footer className="desktop">
       <div className="container-md">
@@ -15,7 +29,7 @@ export default function Footer() {
             </figure>
             <div className="ftcont_info">
               <p>Phone:</p>
-              <a href="tel:+918745862200">(+91) 8745862200</a>
+              <a href="tel:+918745862200">{info.phone1?.value}</a>
               <a href="tel:+91120-4862200">(+91) 0120-4862200</a>
             </div>
             <div className="ftcont_info">
@@ -45,104 +59,27 @@ export default function Footer() {
           </div>
 
           <div className="right_ftr">
-            <div className="links">
-              <h5>Programs</h5>
-              <a href="#0"></a>
-              <a href="#0">Undergraduate </a>
-              <a href="#0">Postgraduate </a>
-              <a href="#0">Diploma </a>
-              <a href="#0">Online Programs </a>
-              <a href="#0">Scholarship Programs</a>
-            </div>
-
-            <div className="links">
-              <h5>Admissions</h5>
-              <a href="#0">Schools </a>
-              <a href="#0">Departments </a>
-              <a href="#0">Programs </a>
-              <a href="#0">Teaching Practices </a>
-              <a href="#0">Academic Calendar </a>
-              <a href="#0">NIUMOOCS </a>
-              <a href="#0">Examinations </a>
-              <a href="#0">Results </a>
-              <a href="#0">Library </a>
-              <a href="#0">Notices </a>
-              <a href="#0">Code of Conduct </a>
-              <a href="#0">Academic regulations</a>
-              <a href="#0">Academics Collaboration / MOUs </a>
-              <a href="#0">NIU Journals </a>
-              <a href="#0">International Conference </a>
-              <a href="#0">International Seminar</a>
-            </div>
-
-            <div className="links">
-              <h5>Facilities</h5>
-              <a href="#0">Overview </a>
-              <a href="#0">Message from HOD </a>
-              <a href="#0">The Team </a>
-              <a href="#0">Placement Cell </a>
-              <a href="#0">Training & Placement Process </a>
-              <a href="#0">Our Recruiters </a>
-              <a href="#0">Industry Visit </a>
-              <a href="#0">Placements Record </a>
-              <a href="#0">Placement Testimonials </a>
-              <a href="#0">NIU Star Alumni </a>
-              <a href="#0">Placement Contact </a>
-              <a href="#0">Placement Policy</a>
-            </div>
-
-            <div className="links">
-              <h5>Campus Life</h5>
-              <a href="#0">Clubs and Societies </a>
-              <a href="#0">Workshops & Classrooms </a>
-              <a href="#0">Laboratories </a>
-              <a href="#0">Library </a>
-              <a href="#0">Auditorium / Seminar Hall </a>
-              <a href="#0">Cultural Activities </a>
-              <a href="#0">Medical Facilities </a>
-              <a href="#0">NSS </a>
-              <a href="#0">Sports </a>
-              <a href="#0">Gym Hostel </a>
-              <a href="#0">Transport</a>
-            </div>
-
-            <div className="links">
-              <h5>About NIU</h5>
-              <a className="main_link" href="#0">
-                Placements
-              </a>
-              <a className="main_link" href="#0">
-                Research
-              </a>
-              <a className="main_link" href="#0">
-                International Affairs
-              </a>
-              <a className="main_link" href="#0">
-                Why Us?
-              </a>
-              <a className="main_link" href="#0">
-                Alumni
-              </a>
-            </div>
-
-            <div className="links">
-              <h5>Quick Links</h5>
-              <a className="main_link" href="#0">
-                Student Support
-              </a>
-              <a className="main_link" href="#0">
-                Policies
-              </a>
-              <a className="main_link" href="#0">
-                IQAC
-              </a>
-              <a className="main_link" href="#0">
-                Login
-              </a>
-              <a className="main_link" href="#0">
-                Fee Pay Online
-              </a>
-            </div>
+            {[...footerData]
+              .sort((a, b) => a.display_order - b.display_order)
+              .map((group) => (
+                <div className="links" key={group.slug}>
+                  <h5>{group.title}</h5>
+                  {group.children?.map((link) => (
+                    <Link
+                      key={link.slug}
+                      href={getMenuHref(link)}
+                      className={
+                        MAIN_LINK_GROUPS.includes(group.slug)
+                          ? "main_link"
+                          : undefined
+                      }
+                      {...getMenuTarget(link)}
+                    >
+                      {link.title}
+                    </Link>
+                  ))}
+                </div>
+              ))}
           </div>
         </div>
       </div>
