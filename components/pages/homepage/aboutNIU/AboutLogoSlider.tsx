@@ -4,11 +4,14 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
 
-const logos = [1, 2, 1, 3, 4].map((n) => `/images/homepage/about-niu/why-shose-logo${n}.webp`);
-// Repeated so there are enough slides to loop when 5 are visible
-const slides = [...logos, ...logos];
+interface ILogo {
+  alt: string;
+  image: string;
+}
 
-export default function AboutLogoSlider() {
+export default function AboutLogoSlider({ logos }: { logos: ILogo[] }) {
+  const slides = [...logos, ...logos];
+
   return (
     <Swiper
       className="hmabt_logo"
@@ -28,7 +31,7 @@ export default function AboutLogoSlider() {
       {slides.map((logo, index) => (
         <SwiperSlide key={index}>
           <figure>
-            <img src={logo} alt="partner logo" className="img-fluid w-100" />
+            <img src={logo.image} alt={logo.alt} className="img-fluid w-100" />
           </figure>
         </SwiperSlide>
       ))}

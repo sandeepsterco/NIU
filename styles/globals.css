@@ -64,6 +64,21 @@ button{
   border:none;
 }
 
+img, svg {
+    vertical-align: middle;
+}
+
+sub {
+    bottom: -.25em;
+}
+
+sub, sup {
+    position: relative;
+    font-size: .75em;
+    line-height: 0;
+    vertical-align: baseline;
+}
+
 /* DONT REPLACE */
 
 

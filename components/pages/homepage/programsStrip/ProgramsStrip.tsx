@@ -1,30 +1,33 @@
 import Link from 'next/link';
 import './programsStrip.css'
-import { APPLY_NOW } from '@/config/config';
+import { APPLY_NOW, BASE_URL } from '@/config/config';
+import apiFetch from '@/lib/api';
+
+import type { IPrograms } from '@/types';
 
 interface IInfo{
   count:string;
   title:string;
+  plussign:boolean;
 }
 
-export default function ProgramsStrip({data}:{data:IInfo[]}) {
+export default async function ProgramsStrip({data}:{data:IInfo[]}) {
+
+  const {data:modularData, error} = await apiFetch('module/degree');
+
+  const programsData = (modularData?.data as IPrograms[]) ?? [];
+
   return (
     <section className="exp_program">
       <div className="container-md" data-aos="fade-up" data-aos-duration="800">
         <ul className="program_serarch">
           <li>Explore Our 100+ Programs</li>
-          <li>
-            <a href="#">Undergraduate</a>
-          </li>
-          <li>
-            <a href="#">Postgraduate</a>
-          </li>
-          <li>
-            <a href="#">Doctoral</a>
-          </li>
-          <li>
-            <a href="#">Diploma</a>
-          </li>
+          {programsData?.length > 0 && programsData.map((program)=>(
+            <li key={program.id}>
+              <Link href={`${BASE_URL}${program?.slug || ''}`}>{program.name}</Link>
+            </li>
+          ))}
+          
           <li>
             <div className="input_group">
               <input type="text" placeholder="Search Programs" />
@@ -85,10 +88,16 @@ export default function ProgramsStrip({data}:{data:IInfo[]}) {
           <ul className="pgfact">
             {data.map((item, idx)=>(
                <li key={idx}>
-                  <div className="counter" data-count="10" data-target="15" dangerouslySetInnerHTML={{__html:item.count}} />
-                  <p>
-                    Years of Institutional <span>Excellence</span>
-                  </p>
+                  <div className="counter" data-count="10" data-target="15" >
+                    <span className="num" dangerouslySetInnerHTML={{__html:item?.count || ''}} />
+                    {item?.plussign && (
+                      <sup>+</sup>
+                    )}
+                  </div>
+                  {item?.title && (
+                    <p dangerouslySetInnerHTML={{__html:item.title}} />
+                  )}
+                  
               </li>
             ))}
            

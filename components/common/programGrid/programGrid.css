@@ -1,0 +1,40 @@
+.pgm_slider figure{
+    display: grid;
+    position: relative;
+    overflow: hidden;
+}
+
+.pgm_slider figure > * {
+    grid-area: 1 / 1;
+}
+
+.pgm_slider figure figcaption{
+    display: flex;
+    align-items: flex-end;
+    padding: 3.8rem;
+    position: relative;
+}
+
+.pgm_slider figure::before {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 36.9%;
+    background: linear-gradient( 0deg, rgb(0 0 0 / 60%) 0%, rgba(237, 221, 83, 0) 100% );
+    content: "";
+}
+
+.pgm_slider figure:hover p {
+    color: var(--color_42);
+}
+
+.pgm_slider figure:hover .left_btn.btn_hovefct::before {
+    height: 100%;
+    top: 0;
+    background: var(--color_46);
+}
+
+.pgm_slider figure:hover .left_btn.btn_hovefct {
+    opacity: 1;
+}

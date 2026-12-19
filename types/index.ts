@@ -1,0 +1,53 @@
+export interface IPrograms {
+  name: string;
+  image: string;
+  slug: string;
+  id: number;
+}
+
+export interface ICounter {
+  count: string;
+  hasplus: boolean;
+  title: string;
+}
+
+export interface IMPlacement {
+  id: number;
+  thumbnail: string | null;
+  video_url: string | null;
+  video: string | null;
+  video_iframe: string | null;
+  name: string;
+  course: string;
+  batch: string;
+  package: string;
+  logo: string | null;
+  slug: string;
+}
+
+export interface IAlumniStudent {
+  id: number;
+  message: string;
+  name: string;
+  course: string;
+  batch: string;
+  image_thumbnail: string | null;
+  video_thumbnail: string | null;
+  video: string | null;
+  video_url: string | null;
+  video_iframe: string | null;
+  slug: string;
+}
+
+export interface IMHappening {
+  id: number;
+  title: string;
+  date: string;
+  image: string;
+  slug: string;
+}
+
+export interface IHappening{
+  subtitle:string;
+  btnlink:string;
+}

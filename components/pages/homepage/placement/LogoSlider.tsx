@@ -2,10 +2,14 @@
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
+import Image from "next/image";
 
-const logos = [1, 2, 3, 4, 5, 6].map((n) => `/images/homepage/placements/placment-hmlogo${n}.webp`);
+interface ILogo{
+  logo:string;
+  alt:string;
+}
 
-export default function LogoSlider() {
+export default function LogoSlider({data}:{data:ILogo[]}) {
   return (
     <Swiper
       className="hmplcmnt_logo"
@@ -19,10 +23,10 @@ export default function LogoSlider() {
         1920: { slidesPerView: 6, spaceBetween: 50 },
       }}
     >
-      {logos.map((logo) => (
-        <SwiperSlide key={logo}>
+      {data.map((logo, idx) => (
+        <SwiperSlide key={idx}>
           <figure>
-            <img src={logo} alt="placement logo" className="img-fluid w-100" />
+            <Image width={195} height={112} loading="lazy" src={logo.logo} alt={logo?.alt ? logo.alt : 'placement logo'} className="img-fluid w-100" />
           </figure>
         </SwiperSlide>
       ))}

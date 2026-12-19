@@ -4,22 +4,17 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import VideoCard from "./VideoCard";
+import { resolveVideo } from "@/lib/video";
+import type { IMPlacement } from "@/types";
 
-const video = { type: "video", src: "/images/homepage/placements/niu.mp4", name: "Ali Ghodsi", role: "CEO - Databricks" } as const;
+export default function PlacementSlider({ placements }: { placements: IMPlacement[] }) {
+  if (!placements?.length) return null;
 
-const prathyarthi = {
-  type: "student", name: "Prathyarthi Kashyap", image: "/images/homepage/placements/prathyarthi-kashyap.webp",
-  course: "B.Tech CSE", batch: "2025", amount: "10.50 L", logo: "/images/homepage/placements/placment-capgem.webp",
-} as const;
+  const slides = Array.from(
+    { length: Math.ceil(6 / placements.length) },
+    () => placements
+  ).flat();
 
-const sahil = {
-  type: "student", name: "Md. Sahil Aiyan", image: "/images/homepage/placements/sahil-aiyan.webp",
-  course: "B.Tech CSE", batch: "2025", amount: "8.50 L", logo: "/images/homepage/placements/placment-tcs.webp",
-} as const;
-
-const slides = [video, prathyarthi, sahil, video, prathyarthi, sahil];
-
-export default function PlacementSlider() {
   return (
     <Swiper
       className="hmplcmnt_slider"
@@ -36,34 +31,48 @@ export default function PlacementSlider() {
         1700: { slidesPerView: 2.782, spaceBetween: 3 },
       }}
     >
-      {slides.map((item, index) => (
-        <SwiperSlide key={index}>
-          {item.type === "video" ? (
-            <VideoCard src={item.src} name={item.name} role={item.role} />
-          ) : (
-            <figure>
-              <img src={item.image} alt={item.name} className="img-fluid w-100" />
-              <figcaption>
-                <div className="name">{item.name}</div>
-                <ul className="education">
-                  <li>{item.course}</li>
-                  <li><span>Batch</span> {item.batch}</li>
-                </ul>
-                <div className="package">
-                  <p>Package</p>
-                  <div className="amount">
-                    <sup>₹</sup>
-                    <blockquote>{item.amount}</blockquote>
+      {slides.map((item, index) => {
+        const video = resolveVideo(item);
+
+        return (
+          <SwiperSlide key={`${item.id}-${index}`}>
+            {video ? (
+              <VideoCard
+                src={video.src}
+                isEmbed={video.isEmbed}
+                poster={item.thumbnail ?? undefined}
+                name={item.name}
+                role={item.course}
+              />
+            ) : (
+              <figure>
+                {item.thumbnail && (
+                  <img src={item.thumbnail} alt={item.name} className="img-fluid w-100" />
+                )}
+                <figcaption>
+                  <div className="name">{item.name}</div>
+                  <ul className="education">
+                    <li>{item.course}</li>
+                    <li><span>Batch</span> {item.batch}</li>
+                  </ul>
+                  <div className="package">
+                    <p>Package</p>
+                    <div className="amount">
+                      <sup>₹</sup>
+                      <blockquote>{item.package}</blockquote>
+                    </div>
                   </div>
-                </div>
-                <div className="placmt_logo">
-                  <img src={item.logo} alt="placement logo" className="img-fluid" />
-                </div>
-              </figcaption>
-            </figure>
-          )}
-        </SwiperSlide>
-      ))}
+                  {item.logo && (
+                    <div className="placmt_logo">
+                      <img src={item.logo} alt="placement logo" className="img-fluid" />
+                    </div>
+                  )}
+                </figcaption>
+              </figure>
+            )}
+          </SwiperSlide>
+        );
+      })}
     </Swiper>
   );
 }

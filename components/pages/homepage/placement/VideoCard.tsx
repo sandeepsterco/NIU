@@ -2,7 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export default function VideoCard({ src, name, role }: { src: string; name: string; role: string }) {
+interface IVideoCard {
+  src: string;
+  name: string;
+  role: string;
+  isEmbed?: boolean;
+  poster?: string;
+}
+
+export default function VideoCard({ src, name, role, isEmbed = false, poster }: IVideoCard) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);

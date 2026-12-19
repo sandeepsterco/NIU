@@ -18,33 +18,72 @@ import apiFetch from "@/lib/api";
 import { cache } from "react";
 
 const getHomeData = cache(async () => {
-  return await apiFetch(`home-page`);
+  return await Promise.all([
+    apiFetch(`home-page`),
+    apiFetch('module/degree')
+  ]);
 })
 
 export default async function Home() {
-  const { data, error } = await getHomeData();
+  const [{ data, error }, {data:modularData}] = await getHomeData();
 
   if (error || !data.status) {
     return <SiteDown />
   }
 
-  const {banner, rank_section, program, why_choose_us, collaboration, placements, research, experience_the_university, alumni, happenings, social_wall, f_a_q} = data?.data;
-  const {placements:modularPlacements, research:modularResearch, ['news-events']:modularNewsEvents, ['social-wall']:modularSocialWall, faqs:modularFAQ, degree:modularPrograms, alumni:modularAlumni} = data?.modular;
+  const {banners, program_info, study, placements:CMSPlacements, research, why_choose_us, about_n_i_u, campus_life, alumni:CMSAlumni, social_wall, achievements:CMSAchievementsData, happenings:CMSHappenings} = data?.data;
+
+  const {achievements, placements, alumni, happenings} = data?.modular ?? {}
 
   return (
     <>
-      <HeroBanner data={data?.data?.banners?.bannergroup ?? []}  />
-      <ProgramsStrip data={data?.data?.program_info?.infogroup ?? []} />
-      <HomeAchievements />
-      <HomeStudy />
-      <HomePlacements />
-      <HomeResearch />
-      <HomeWhyChoose />
-      <HomeAboutNIU />
-      <HomeCampusLife />
-      <HomeAlumni />
-      <HomeHappenings />
-      <HomeSocialWall />
+      {banners && (
+        <HeroBanner data={banners?.bannergroup ?? []}  />
+      )}
+
+      {program_info && (
+        <ProgramsStrip data={program_info?.infogroup ?? []} />
+      )}
+
+      {CMSAchievementsData && (
+        <HomeAchievements data={achievements} cmsData={CMSAchievementsData} />
+      )}
+
+
+      {study && (
+        <HomeStudy data={study ?? {}} modularData={modularData} />
+      )}
+
+      {CMSPlacements && (
+        <HomePlacements data={CMSPlacements ?? {}} modularData={placements} />
+      )}
+
+      {research && (
+        <HomeResearch data={data?.data?.research ?? {}} />
+      )}
+
+      {why_choose_us && (
+        <HomeWhyChoose data={why_choose_us ?? {}} />
+      )}
+
+      {about_n_i_u && (
+        <HomeAboutNIU data={about_n_i_u ?? {}} />
+      )}
+
+      {campus_life && (
+        <HomeCampusLife data={campus_life ?? {}} />
+      )}
+
+      {CMSAlumni && (
+        <HomeAlumni data={CMSAlumni} modularData={alumni} />
+      )}
+
+      {happenings && (
+        <HomeHappenings data={CMSHappenings} modularData={happenings} />
+      )}
+      {social_wall && (
+        <HomeSocialWall data={social_wall} />
+      )}
     </>
   );
 }

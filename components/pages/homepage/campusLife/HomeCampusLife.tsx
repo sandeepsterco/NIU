@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -9,15 +10,34 @@ import "./homeCampusLife.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
+// Static for now, will come from the API later
 const menu = ["Clubs & Societies", "NCC", "Cultural Activities", "NSS"];
 
-const slides = [
-  { image: "/images/homepage/home-campus/hmcampus_life1.webp", title: "Connect. Create. Celebrate.", menu: [...menu, "NIU Events"] },
-  { image: "/images/homepage/home-campus/hmcampus_life2.webp", title: "Connect. Create. Celebrate-2.", menu },
-  { image: "/images/homepage/home-campus/hmcampus_life3.webp", title: "Connect. Create. Celebrate-3.", menu },
-];
+interface IAdditionInfo {
+  count: string;
+  hasplus: boolean;
+  addtext: string;
+  title: string;
+}
 
-export default function HomeCampusLife() {
+interface ISlide {
+  desktopimage: string;
+  mobileimage: string;
+  alt: string;
+  title: string;
+  description: string;
+}
+
+interface ICampusLife {
+  subtitle: string;
+  title: string;
+  btnlink: string;
+  additioninfo: IAdditionInfo[];
+  subdescription: string;
+  slidesgroup: ISlide[];
+}
+
+export default function HomeCampusLife({ data }: { data: ICampusLife }) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -72,67 +92,72 @@ export default function HomeCampusLife() {
     { scope: sectionRef }
   );
 
+  const slides = data?.slidesgroup ?? [];
+
   return (
     <section className="campus_life" ref={sectionRef}>
       <div className="container">
         <div className="heading_grid">
           <div className="life_heading" data-aos="fade-up" data-aos-duration="800">
-            <h5 className="title_24">Campus Life</h5>
-            <blockquote className="title_45">
-              World-Class Infrastructure <span>for a Balanced Life</span>
-            </blockquote>
-            <a href="#0" className="load_more">
-              <div className="line"></div>
-              <p>Learn More</p>
-            </a>
+            {data?.subtitle && (
+              <h5 className="title_24" dangerouslySetInnerHTML={{ __html: data.subtitle }} />
+            )}
+            {data?.title && (
+              <blockquote className="title_45" dangerouslySetInnerHTML={{ __html: data.title }} />
+            )}
+            {data?.btnlink && (
+              <Link href={data.btnlink} className="load_more">
+                <div className="line"></div>
+                <p>Learn More</p>
+              </Link>
+            )}
           </div>
+
           <div className="life_fact" data-aos="fade-up" data-aos-duration="800">
-            <div className="fact_wrap">
-              <div className="counter_wrap">
-                <div className="counter">
-                  <Counter start={10} target={75} />
-                  <sup>+</sup>
-                </div>
-                <p>Acres Green Campus</p>
+            {data?.additioninfo?.length > 0 && (
+              <div className="fact_wrap">
+                {data.additioninfo.map((info, index) => (
+                  <div className="counter_wrap" key={index}>
+                    <div className="counter">
+                      <Counter start={10} target={info.count} />
+                      {info.addtext}
+                      {info.hasplus && <sup>+</sup>}
+                    </div>
+                    {info.title && <p dangerouslySetInnerHTML={{ __html: info.title }} />}
+                  </div>
+                ))}
               </div>
-              <div className="counter_wrap">
-                <div className="counter">
-                  <Counter start={10} target={24} />/7
-                </div>
-                <p>Campus Security & Wi-Fi</p>
-              </div>
-            </div>
-            <p>
-              Academic facilities feature a well-equipped library, modern digital classrooms, spacious seminar
-              halls, and highly advanced Anatomy and Biochemistry labs
-            </p>
+            )}
+            {data?.subdescription && (
+              <p dangerouslySetInnerHTML={{ __html: data.subdescription }} />
+            )}
           </div>
         </div>
       </div>
 
       {slides.map((slide, index) => (
-        <div className="campus_wrapper" data-slide={`slide0${index + 1}`} key={slide.image}>
+        <div className="campus_wrapper" data-slide={`slide0${index + 1}`} key={index}>
           <div className="campus_item">
             <figure>
-              <img
-                src={slide.image}
-                alt="campus life"
-                className="img-fluid w-100"
-                onLoad={() => ScrollTrigger.refresh()} // image height changes pin positions
-              />
+              <picture>
+                {slide.mobileimage && <source media="(max-width: 767px)" srcSet={slide.mobileimage} />}
+                <img
+                  src={slide.desktopimage || '/images/placeholder/hmcampus_life1.webp'}
+                  alt={slide.alt || "campus life"}
+                  className="img-fluid w-100"
+                  onLoad={() => ScrollTrigger.refresh()} // image height changes pin positions
+                />
+              </picture>
               <figcaption>
                 <div className="container">
                   <div className="caption_grid">
                     <div className="caption" data-aos="fade-up" data-aos-duration="800">
-                      <h5>{slide.title}</h5>
-                      <p>
-                        Vibrant student experiences that encourage participation, creativity, leadership, and
-                        community.
-                      </p>
+                      {slide.title && <h5 dangerouslySetInnerHTML={{ __html: slide.title }} />}
+                      {slide.description && <p dangerouslySetInnerHTML={{ __html: slide.description }} />}
                     </div>
                     <div className="caption_menu">
                       <ul>
-                        {slide.menu.map((item) => (
+                        {(index === 0 ? [...menu, "NIU Events"] : menu).map((item) => (
                           <li key={item}>
                             <a href="#0">{item}</a>
                           </li>

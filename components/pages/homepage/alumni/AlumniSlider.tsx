@@ -4,17 +4,11 @@ import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import useFancybox from "@/hooks/useFancybox";
+import { resolveVideo } from "@/lib/video";
+import type { IAlumniStudent } from "@/types";
 import "swiper/css";
 
-const alumni = [
-  { name: "Prathyarthi Kashyap", quoteName: "Deeksha G", image: "deeksha-hmalumni" },
-  { name: "Rohit Kumar", quoteName: "Rohit Kumar", image: "rohit-kumar-hmalumni" },
-  { name: "Prathyarthi Kashyap", quoteName: "Rohit Kumar", image: "prathyarthi-hmalumni" },
-  { name: "Rohit Kumar", quoteName: "Rohit Kumar-1", image: "rohit-kumar-hmalumni" },
-  { name: "Prathyarthi Kashyap", quoteName: "Prathyarthi Kashyap-5", image: "prathyarthi-hmalumni" },
-];
-
-export default function AlumniSlider() {
+export default function AlumniSlider({ alumni }: { alumni: IAlumniStudent[] }) {
   const [expanded, setExpanded] = useState(0);
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
   const galleryRef = useFancybox();
@@ -24,6 +18,8 @@ export default function AlumniSlider() {
     const timer = setTimeout(() => swiper?.update(), 50);
     return () => clearTimeout(timer);
   }, [expanded, swiper]);
+
+  if (!alumni?.length) return null;
 
   return (
     <div ref={galleryRef}>
@@ -50,47 +46,59 @@ export default function AlumniSlider() {
           s.slideTo(clickedIndex, 1000);
         }}
       >
-        {alumni.map((person, index) => (
-          <SwiperSlide key={index} className={expanded === index ? "is-expanded" : ""}>
-            <figure>
-              <img src={`/images/homepage/alumni/${person.image}.webp`} alt={person.name} className="img-fluid" />
-              <figcaption>
-                <div className="capimg_grid">
-                  <div className="studnt_info">
-                    <img src="/images/icons/quote-green.svg" className="img-fluid" alt="" />
-                    <blockquote>
-                      NIU gave me the knowledge, confidence, and opportunities to build a successful career.”
-                    </blockquote>
-                    <div className="name_deg">
-                      <h5>{person.quoteName}</h5>
-                      <ul>
-                        <li>B.Tech CSE</li>
-                        <li>Batch 2025</li>
-                      </ul>
+        {alumni.map((person, index) => {
+          const video = resolveVideo(person);
+
+          return (
+            <SwiperSlide key={person.id} className={expanded === index ? "is-expanded" : ""}>
+              <figure>
+                {person.image_thumbnail && (
+                  <img src={person.image_thumbnail} alt={person.name} className="img-fluid" />
+                )}
+                <figcaption>
+                  <div className="capimg_grid">
+                    <div className="studnt_info">
+                      <img src="/images/icons/quote-green.svg" className="img-fluid" alt="" />
+                      {person.message && <blockquote>{person.message}</blockquote>}
+                      <div className="name_deg">
+                        <h5>{person.name}</h5>
+                        <ul>
+                          {person.course && <li>{person.course}</li>}
+                          {person.batch && <li>Batch {person.batch}</li>}
+                        </ul>
+                      </div>
                     </div>
+                    {person.video_thumbnail && (
+                      <figure>
+                        <img
+                          src={person.video_thumbnail}
+                          alt={person.name}
+                          className="img-fluid w-100"
+                        />
+                      </figure>
+                    )}
                   </div>
-                  <figure>
-                    <img src="/images/homepage/alumni/hmalum-deeksha.webp" alt={person.quoteName} className="img-fluid w-100" />
-                  </figure>
-                </div>
-                <a
-                  data-fancybox="hmalumni-gallery"
-                  className="video_icon"
-                  href="/video/niu.mp4"
-                  aria-label="Play video"
-                >
-                  <img src="/images/icons/video-round-icon.svg" alt="" />
-                </a>
-              </figcaption>
-            </figure>
-            <div className="alumni_detail">
-              <h5>{person.name}</h5>
-              <p>
-                B.Tech CSE <span>Batch</span> 2026
-              </p>
-            </div>
-          </SwiperSlide>
-        ))}
+                  {video && (
+                    <a
+                      data-fancybox="hmalumni-gallery"
+                      className="video_icon"
+                      href={person.video_iframe || video.src}
+                      aria-label={`Play video of ${person.name}`}
+                    >
+                      <img src="/images/icons/video-round-icon.svg" alt="" />
+                    </a>
+                  )}
+                </figcaption>
+              </figure>
+              <div className="alumni_detail">
+                <h5>{person.name}</h5>
+                <p>
+                  {person.course} {person.batch && <><span>Batch</span> {person.batch}</>}
+                </p>
+              </div>
+            </SwiperSlide>
+          );
+        })}
       </Swiper>
     </div>
   );

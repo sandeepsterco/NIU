@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-export default function Counter({ start, target }: { start: number; target: number }) {
-  const [value, setValue] = useState(target);
-  const decimals = target % 1 !== 0 ? 1 : 0;
+export default function Counter({ start, target }: { start: number; target: number | string }) {
+  const [value, setValue] = useState(Number(target));
+  const decimals = Number(target) % 1 !== 0 ? 1 : 0;
 
   useEffect(() => {
     let frame = 0;
@@ -12,7 +12,7 @@ export default function Counter({ start, target }: { start: number; target: numb
 
     const update = () => {
       step += 1;
-      setValue(start + ((target - start) * step) / 100);
+      setValue(start + ((Number(target) - Number(start)) * step) / 100);
       if (step < 100) frame = requestAnimationFrame(update);
     };
 
