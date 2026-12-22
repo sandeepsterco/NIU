@@ -205,7 +205,7 @@ export default async function Header() {
           <input type="button" className="btn" />
         </div>
       </div>
-      <SideMenu />
+      {/* <SideMenu /> */}
       {/* <?php include("include/side-menu.php"); ?> */}
     </HeaderWrapper>
   );

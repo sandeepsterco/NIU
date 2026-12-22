@@ -4,6 +4,21 @@
   display: none;
 }
 
+.program_faq .accordion-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.program_faq .accordion-collapse.show {
+  grid-template-rows: 1fr;
+}
+
+.program_faq .accordion-collapse > .accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
 /* =============== DONT REMOVE ======================== */
 
 

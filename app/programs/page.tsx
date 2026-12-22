@@ -3,11 +3,11 @@ import InnerHead from "@/components/common/innerHead/InnerHead";
 import ReactParserDynamic from "@/components/common/reactParser/ReactParserDynamic";
 import apiFetch from "@/lib/api";
 import { notFound } from "next/navigation";
-import "@/styles/inner.css";
 import ProgramsSlider from "@/components/pages/programs/ProgramSlider";
 import Link from "next/link";
 import { APPLY_NOW } from "@/config/config";
 import ProgramsToolbar from "@/components/pages/programs/ProgramsToolbar";
+import "@/styles/inner.css";
 
 interface SearchParams {
   search?: string;

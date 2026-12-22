@@ -1,49 +1,106 @@
 import ComingSoon from "@/components/common/comingSoon/ComingSoon";
+import InnerHead from "@/components/common/innerHead/InnerHead";
 import ReactParserDynamic from "@/components/common/reactParser/ReactParserDynamic";
-import FAQs from "@/components/homepage/faqs/FAQs";
-import SchoolHeader from "@/components/header/SchoolHeader";
 import apiFetch from "@/lib/api";
-import { getSlug } from "@/lib/getSlug";
+import { notFound } from "next/navigation";
+import "@/styles/inner.css";
+import ProgStickyBox from "@/components/pages/programs/ProgStickyBox";
+import ProgramFaq from "@/components/pages/programs/ProgramFaq";
 
-interface SearchParams{
-    search?:string;
-    duration?:string;
-    school?:string;
-    schoolSlug?:string;
+interface SearchParams {
+  search?: string;
+  duration?: string;
+  school?: string;
+  schoolSlug?: string;
 }
 
-export default async function ProgramDetailPage({params, searchParams}:{params:Promise<{slug:string}>, searchParams:Promise<SearchParams>}){
-    const {slug} = await params;
-    const resolvedSearchParams = await searchParams;
-    const mainSlug = await getSlug(0);
-    const {data, error} = await apiFetch(`${mainSlug}/${slug}`);
+export default async function ProgramDetailPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<SearchParams>;
+}) {
+  const { slug } = await params;
+  const resolvedSearchParams = await searchParams;
+  const [{ data, error }, { data: cmsData, error: cmsError }] =
+    await Promise.all([apiFetch(`program/${slug}`), apiFetch(`cms/programs`)]);
 
-    if(error || !data.status) throw new Error(`Failed to fetch program detail`);
+  if (error || !data.status) notFound();
 
-    const pageData = data?.data;
+  const CMSDATA = cmsData.data ?? {};
 
-    const combinedHtml = Object.values(pageData?.cms ?? {}).join('');
+  const pageData = data?.data;
+  const pageDetail = pageData?.detail ?? {};
 
-    const {faqs:modularFAQ} = pageData?.modular ?? {};
-    const schoolSlug = resolvedSearchParams.schoolSlug;
+  const combinedHtml = Object.values(pageData?.cms ?? {}).join("");
 
-    return(
-        <>
-            {schoolSlug && (
-                <SchoolHeader
-                    parentSlug="school"
-                    slug={schoolSlug}
-                    customClass="school_inner_header school_header"
-                />
+  const modularFAQ = pageData?.modular?.faq ?? [];
+
+  return (
+    <>
+      <InnerHead
+        title={CMSDATA.page_title || CMSDATA.tab_title || ""}
+        description={pageDetail.name || ""}
+      />
+
+      <section className="programs_menu">
+        <div className="container">
+          <ul>
+            <li>
+              <a href="#">Overview</a>
+            </li>
+            <li>
+              <a href="#">Eligibility Criteria</a>
+            </li>
+            <li>
+              <a href="#">Teaching Pedagogies</a>
+            </li>
+            <li>
+              <a href="#">Curriculum</a>
+            </li>
+            <li>
+              <a href="#">Fee Structure</a>
+            </li>
+            <li>
+              <a href="#">Scholarship</a>
+            </li>
+            <li>
+              <a href="#">Specialization</a>
+            </li>
+            <li>
+              <a href="#">FAQs</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="programs_details">
+        {pageData.cms.length == 0 ? (
+          <ComingSoon />
+        ) : (
+          <>
+            <ReactParserDynamic
+              html={combinedHtml}
+              searchParams={resolvedSearchParams}
+              params={slug}
+              data={pageDetail}
+            />
+            {modularFAQ && modularFAQ?.length > 0 && (
+              <ProgramFaq data={modularFAQ} />
             )}
-            {pageData.cms.length == 0 ? <ComingSoon /> : (
+          </>
+        )}
+      </section>
+
+      {/* {pageData.cms.length == 0 ? <ComingSoon /> : (
                 <>
                     <ReactParserDynamic html={combinedHtml} searchParams={resolvedSearchParams} />
                     {modularFAQ && modularFAQ?.length > 0 && (
                     <FAQs data={{title:'Frequently Asked Questions'}} modular={modularFAQ} />
                     )}
                 </>
-            )}
-        </>
-    )
+            )} */}
+    </>
+  );
 }
