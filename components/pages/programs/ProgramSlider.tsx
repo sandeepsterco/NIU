@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 export interface IPrograms {
   id: number;
@@ -13,9 +14,24 @@ export interface IPrograms {
 }
 
 export default function ProgramsSlider({ data }: { data: IPrograms[] }) {
-  const [activeId, setActiveId] = useState<number | undefined>(data?.[0]?.id);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const selectedSlug = searchParams.get("degree");
+  const selectedId =
+    data.find((degree) => degree.slug === selectedSlug)?.id ?? data[0]?.id;
+  const [activeId, setActiveId] = useState<number | undefined>(selectedId);
+  const displayedActiveId = selectedSlug ? selectedId : activeId;
 
   if (!data?.length) return null;
+
+  const selectDegree = (degree: IPrograms) => {
+    setActiveId(degree.id);
+
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("degree", degree.slug);
+    router.push(`${pathname}?${params.toString()}`, { scroll: false });
+  };
 
   return (
     <div className="activity_wrapper_grp1">
@@ -33,9 +49,11 @@ export default function ProgramsSlider({ data }: { data: IPrograms[] }) {
       >
         {data.map((degree) => (
           <SwiperSlide key={degree.id}>
-            <div
-              className={`activity_card ${activeId === degree.id ? "active" : ""}`}
-              onClick={() => setActiveId(degree.id)}
+            <button
+              type="button"
+              className={`activity_card ${displayedActiveId === degree.id ? "active" : ""}`}
+              onClick={() => selectDegree(degree)}
+              aria-pressed={displayedActiveId === degree.id}
             >
               <img
                 src={degree.image}
@@ -45,10 +63,7 @@ export default function ProgramsSlider({ data }: { data: IPrograms[] }) {
               <div className="activity_content">
                 <h4>{degree.name}</h4>
               </div>
-              <a href={`?degree=${degree.slug}`} className="program_links">
-                {degree.name}
-              </a>
-            </div>
+            </button>
           </SwiperSlide>
         ))}
       </Swiper>

@@ -3707,6 +3707,12 @@
 }
 .activity_card {
   position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
 }
 .activity_content {
   position: absolute;
