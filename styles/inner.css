@@ -19,6 +19,10 @@
   min-height: 0;
 }
 
+.programs_details [id] {
+  scroll-margin-top: 20rem;
+}
+
 /* =============== DONT REMOVE ======================== */
 
 
@@ -3791,6 +3795,9 @@
   position: sticky;
   top: 13.5rem;
   z-index: 99;
+}
+.programs_details [id] {
+  scroll-margin-top: 20rem;
 }
 .programs_menu ul li a:hover {
   color: var(--color_42);

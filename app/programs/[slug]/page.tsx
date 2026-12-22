@@ -48,28 +48,31 @@ export default async function ProgramDetailPage({
         <div className="container">
           <ul>
             <li>
-              <a href="#">Overview</a>
+              <a href="#overview">Overview</a>
             </li>
             <li>
-              <a href="#">Eligibility Criteria</a>
+              <a href="#teaching_pedagogies">Teaching Pedagogies</a>
             </li>
             <li>
-              <a href="#">Teaching Pedagogies</a>
+              <a href="#peo">PEO</a>
             </li>
             <li>
-              <a href="#">Curriculum</a>
+              <a href="#program_outcomes">Outcomes</a>
             </li>
             <li>
-              <a href="#">Fee Structure</a>
+              <a href="#curriculam">Curriculum</a>
             </li>
             <li>
-              <a href="#">Scholarship</a>
+              <a href="#fee_structure">Fee Structure</a>
             </li>
             <li>
-              <a href="#">Specialization</a>
+              <a href="#scholarship">Scholarship</a>
             </li>
             <li>
-              <a href="#">FAQs</a>
+              <a href="#specialization">Specialization</a>
+            </li>
+            <li>
+              <a href="#faqs">FAQs</a>
             </li>
           </ul>
         </div>
