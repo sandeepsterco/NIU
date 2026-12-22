@@ -1,9 +1,13 @@
 "use client"
 
+import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useState } from "react"
 
 export default function HeaderWrapper({children}:{children:React.ReactNode}){
     const [sticky, setSticky] = useState(false);
+    const pathname = usePathname();
+
+    const isHome = pathname === "/";
 
     useLayoutEffect(()=>{
         const handleScroll = ()=>{
@@ -19,8 +23,10 @@ export default function HeaderWrapper({children}:{children:React.ReactNode}){
     }, [])
 
     return(
-        <header className={`home_header ${sticky ? "sticky" : ""}`}>
-            {children}
+        <header className={`${isHome ? "home_header" : "inner_header"} ${sticky ? "sticky" : ""}`}>
+            <div className={`${isHome ? 'container-fluid' : 'container-md'}`}>
+                {children}
+            </div>
         </header>
     )
 }

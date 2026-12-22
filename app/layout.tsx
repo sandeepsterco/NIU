@@ -31,8 +31,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className={`${dmSans.variable} ${poppins.variable}`}>
         <SmoothScroll>
           <RouteProgress />
-          <MainWrapper>
           <Header />
+          <MainWrapper>
           {children}
           <Footer />
           </MainWrapper>

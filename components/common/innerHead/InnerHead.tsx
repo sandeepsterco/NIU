@@ -27,7 +27,7 @@ export default function InnerHead({
                     <h1>{title}</h1>
                     <blockquote>{description}</blockquote>
 
-                    {tabs.length > 0 && (
+                    {/* {tabs.length > 0 && (
                         <ul>
                             {tabs.map((tab) => (
                                 <li key={tab.label} className={tab.label === activeTab ? 'active' : ''}>
@@ -35,7 +35,7 @@ export default function InnerHead({
                                 </li>
                             ))}
                         </ul>
-                    )}
+                    )} */}
                 </div>
             </div>
         </section>
