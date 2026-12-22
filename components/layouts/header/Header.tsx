@@ -5,6 +5,7 @@ import { BASE_URL } from "@/config/config";
 import apiFetch from "@/lib/api";
 import type { IHeaderData } from "@/types";
 import "./header.css";
+import { HeaderContainer, ShowOn } from "@/components/common/header/HeaderParts";
 
 const getHref = (item: IHeaderData) => item.overwrite_url || `/${item.slug}`;
 
@@ -19,6 +20,14 @@ export default async function Header() {
 
   return (
     <HeaderWrapper>
+        <ShowOn page="inner">
+          <div className="tolfree">
+            <figure>
+              <img src="/images/icons/header-call.svg" alt="icon" />
+            </figure>
+            <a href="tel:1800-102-1900">1800-102-1900</a>
+          </div>
+        </ShowOn>
       <div className="navbar-brand">
         <Link href={BASE_URL || "/"} className="main_logo">
           <img
@@ -62,13 +71,18 @@ export default async function Header() {
                 {...getTarget(item)}
               >
                 {item.title}
+                <ShowOn page="inner">
+                  {!hasChildren && (
+                    <img src="/images/icons/drop-icon.svg" alt="icon" />
+                  )}
+                </ShowOn>
               </Link>
 
               {hasChildren && (
                 <div className="admsion_wrap">
                   <figure>
                     <img
-                      src="/images/header/adm-menubg.webp"
+                      src="/images/icons/adm-menubg.webp"
                       alt="adm bg image"
                       className="img-fluid w-100"
                     />
