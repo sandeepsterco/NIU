@@ -7,6 +7,7 @@ import "@/styles/inner.css";
 import ProgramsSlider from "@/components/pages/programs/ProgramSlider";
 import Link from "next/link";
 import { APPLY_NOW } from "@/config/config";
+import ProgramsToolbar from "@/components/pages/programs/ProgramsToolbar";
 
 interface SearchParams {
   search?: string;
@@ -14,6 +15,7 @@ interface SearchParams {
   school?: string;
   schoolSlug?: string;
   degree?: string;
+  view: string;
 }
 
 export default async function ProgramDetailPage({
@@ -22,8 +24,17 @@ export default async function ProgramDetailPage({
   searchParams: Promise<SearchParams>;
 }) {
   const resolvedSearchParams = await searchParams;
+  const { search, school, view } = resolvedSearchParams;
+
+  const query = new URLSearchParams();
+  if (search) query.set("search", search);
+  const qs = query.toString();
+
   const [{ data, error }, { data: cmsData, error: cmsError }] =
-    await Promise.all([apiFetch(`programs`), apiFetch(`cms/programs`)]);
+    await Promise.all([
+      apiFetch(`programs${qs ? `?${qs}` : ""}`),
+      apiFetch(`cms/programs`),
+    ]);
 
   const CMSDATA = cmsData.data ?? {};
 
@@ -31,20 +42,22 @@ export default async function ProgramDetailPage({
 
   const schools = data?.data ?? [];
   const degrees = data?.filters?.degrees ?? [];
+  const schoolOptions = data?.filters?.schools ?? [];
 
   const selectedDegree = degrees.find(
     (d: { slug: string }) => d.slug === resolvedSearchParams.degree,
   );
 
   const filteredSchools = schools
-    .map((school: any) => ({
-      ...school,
-      programs: (school.programs ?? []).filter(
+    .filter((s: any) => !school || s.slug === school)
+    .map((s: any) => ({
+      ...s,
+      programs: (s.programs ?? []).filter(
         (p: any) =>
           !selectedDegree || String(p.degree) === String(selectedDegree.id),
       ),
     }))
-    .filter((school: any) => school.programs.length > 0);
+    .filter((s: any) => s.programs.length > 0);
 
   return (
     <>
@@ -53,48 +66,22 @@ export default async function ProgramDetailPage({
         description=""
       />
 
-      <section className="programs-sec">
+      <section className={`programs-sec ${filteredSchools.length === 0 ? 'no-data' :''}`}>
         <div className="container">
           <div className="programs_views">
-            <div className="view_toolbar">
-              <div className="input_group">
-                <input type="text" placeholder="Search by Program" />
-                <button type="submit">
-                  <img
-                    src="/images/icons/programs-icons-3.svg"
-                    alt="icons"
-                    className="img-fluid"
-                  />
-                </button>
-              </div>
-              <div className="form_group contact_dropdown">
-                <select
-                  className="form-select custm_select"
-                  aria-label="Default select example"
-                >
-                  <option selected>School of Computer Science</option>
-                  <option value="1">One</option>
-                  <option value="2">Two</option>
-                  <option value="3">Three</option>
-                </select>
-              </div>
-              <button className="view_btn active" data-view="grid">
-                <img
-                  src="/images/icons/programs-icons-1.svg"
-                  alt="icons"
-                  className="img-fluid"
-                />
-              </button>
-              <button className="view_btn" data-view="list">
-                <img
-                  src="/images/icons/programs-icons-2.svg"
-                  alt="icons"
-                  className="img-fluid"
-                />
-              </button>
-            </div>
-            <div className="activity_wrapper grid_view" id="activityWrapper">
+            <ProgramsToolbar schools={schoolOptions} />
+
+            <div
+              className={`activity_wrapper ${view === "list" ? "list_view" : "grid_view"}`}
+              id="activityWrapper"
+            >
               <ProgramsSlider data={degrees} />
+
+              {filteredSchools.length === 0 && (
+                <div className="programs_schools">
+                  <p className="no_results">No programs found.</p>
+                </div>
+              )}
 
               {filteredSchools.map((school: any) => (
                 <div className="programs_schools" key={school.id}>
@@ -121,7 +108,10 @@ export default async function ProgramDetailPage({
                           </div>
                         </div>
                         <div className="programs_links">
-                          <Link href={APPLY_NOW ?? '/'} className="apply_now_btn">
+                          <Link
+                            href={APPLY_NOW ?? "/"}
+                            className="apply_now_btn"
+                          >
                             Apply Now
                           </Link>
                           <Link
