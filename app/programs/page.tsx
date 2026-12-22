@@ -63,7 +63,7 @@ export default async function ProgramDetailPage({
     <>
       <InnerHead
         title={CMSDATA.page_title || CMSDATA.tab_title || ""}
-        description=""
+        description="Explore Industry-Relevant Programmes Built Around Your Aspirations"
       />
 
       <section className={`programs-sec ${filteredSchools.length === 0 ? 'no-data' :''}`}>
