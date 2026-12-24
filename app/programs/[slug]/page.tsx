@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import "@/styles/inner.css";
 import ProgStickyBox from "@/components/pages/programs/ProgStickyBox";
 import ProgramFaq from "@/components/pages/programs/ProgramFaq";
+import MainWrapper from "@/components/layouts/MainWrapper";
 
 interface SearchParams {
   search?: string;
@@ -38,7 +39,7 @@ export default async function ProgramDetailPage({
   const modularFAQ = pageData?.modular?.faq ?? [];
 
   return (
-    <>
+    <MainWrapper>
       <InnerHead
         title={CMSDATA.page_title || CMSDATA.tab_title || ""}
         description={pageDetail.name || ""}
@@ -104,6 +105,6 @@ export default async function ProgramDetailPage({
                     )}
                 </>
             )} */}
-    </>
+    </MainWrapper>
   );
 }

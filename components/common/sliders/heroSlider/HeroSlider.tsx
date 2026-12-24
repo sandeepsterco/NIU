@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, type ReactNode } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade, Pagination } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
@@ -14,7 +14,7 @@ export type HeroSlide = {
   desktopimage: string;
   mobileimage: string;
   imagealt: string;
-  title: string;
+  title: ReactNode;
   description?: string;
   date?: string;
   category?: string;
@@ -26,6 +26,7 @@ type HeroSliderProps = {
   className?: string;
   delay?: number;
   variant?: "home" | "news";
+  containerClass?: string;
 };
 
 const RADIUS = 14;
@@ -36,6 +37,7 @@ export default function HeroSlider({
   className = "home_slide",
   delay = 7000,
   variant = "home",
+  containerClass = "container-lg",
 }: HeroSliderProps) {
   
   const paginationClass = `pagination-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
@@ -64,7 +66,7 @@ export default function HeroSlider({
       speed={1200}
       effect="fade"
       fadeEffect={{ crossFade: true }}
-      // autoplay={hasMultiple ? { delay, disableOnInteraction: false } : false}
+      autoplay={hasMultiple ? { delay, disableOnInteraction: false } : false}
       pagination={{
         el: `.${paginationClass}`,
         clickable: true,
@@ -81,7 +83,7 @@ export default function HeroSlider({
       onAutoplayTimeLeft={updateRing}
     >
       {slides.map((slide, index) => (
-        <SwiperSlide key={`${slide.title}-${index}`}>
+        <SwiperSlide key={`${slide.desktopimage}-${index}`}>
           <picture>
             <source media="(min-width:992px)" srcSet={slide.desktopimage || '/images/placeholder/banner.webp'} />
             <img
@@ -93,7 +95,7 @@ export default function HeroSlider({
           </picture>
 
           <div className="caption_wrap">
-            <div className={variant === "news" ? "container" : "container-lg"}>
+            <div className={variant === "news" ? "container" : containerClass}>
               {variant === "news" ? (
                 <div className="col-lg-3">
                   <div className="caption">

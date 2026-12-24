@@ -71,3 +71,9 @@ export interface IFooterLink {
 export interface IFooterData extends IFooterLink {
   children: IFooterLink[];
 }
+
+export interface ISchoolDepartment{
+  name:string;
+  slug:string;
+  display_order:number | null;
+}

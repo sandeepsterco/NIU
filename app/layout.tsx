@@ -32,10 +32,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll>
           <RouteProgress />
           <Header />
-          <MainWrapper>
           {children}
           <Footer />
-          </MainWrapper>
         </SmoothScroll>
       </body>
     </html>

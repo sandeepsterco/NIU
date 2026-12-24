@@ -8,6 +8,7 @@ import Link from "next/link";
 import { APPLY_NOW } from "@/config/config";
 import ProgramsToolbar from "@/components/pages/programs/ProgramsToolbar";
 import "@/styles/inner.css";
+import MainWrapper from "@/components/layouts/MainWrapper";
 
 interface SearchParams {
   search?: string;
@@ -60,7 +61,7 @@ export default async function ProgramDetailPage({
     .filter((s: any) => s.programs.length > 0);
 
   return (
-    <>
+    <MainWrapper>
       <InnerHead
         title={CMSDATA.page_title || CMSDATA.tab_title || ""}
         description="Explore Industry-Relevant Programmes Built Around Your Aspirations"
@@ -136,12 +137,7 @@ export default async function ProgramDetailPage({
           </div>
         </div>
       </section>
-      {/* {pageData.cms?.length == 0 ? <ComingSoon /> : (
-                <>
-                    <ReactParserDynamic html={combinedHtml} searchParams={resolvedSearchParams} />
-                    
-                </>
-            )} */}
-    </>
+     
+    </MainWrapper>
   );
 }

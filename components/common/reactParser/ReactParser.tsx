@@ -8,7 +8,17 @@ import parse, {
 import Image from "next/image";
 import CmsEnhancer from "../CmsEnhancer";
 import ProgramDetailCard from "./programs/ProgramDetailCard";
-// import ProgramsOffered from '@/components/parser/programs-offered/ProgramsOffered';
+import SchoolBannerSlider from "./school/SchoolBannerSlider";
+import {hasClass } from "./school/domUtils";
+import SchoolDropdown from "./school/SchoolDropdown";
+import Counter from "../Counter";
+import SchoolDepartments from "./school/SchoolDepartments";
+import SchoolInfo from "./school/SchoolInfo";
+import SchoolPlacements from "./school/SchoolPlacements";
+import SchoolLogoSlider from "./school/SchoolLogoSlider";
+import SchoolAlumni from "./school/SchoolAlumni";
+import SchoolHappenings from "./school/SchoolHappenings";
+import SchoolWall from "./school/SchoolWall";
 
 interface ProgramsSearchParams {
   search?: string;
@@ -62,7 +72,6 @@ function isEmptyNode(node: any): boolean {
     if (!href || href.startsWith("{") || href.startsWith("javascript:")) {
       return true;
     }
-    // valid href wala link rakho, chahe khaali ho (overlay/stretched links)
     return false;
   }
 
@@ -70,11 +79,8 @@ function isEmptyNode(node: any): boolean {
 
   const children: any[] = node.children ?? [];
 
-  // shuru se bina children wala div/span decorative ho sakta hai, use rakho.
-  // Text tags (p, h4, li...) bina children ke bhi hatao.
   if (children.length === 0) return TEXT_TAGS.has(name);
 
-  // sab children empty hain to ye element bhi empty hai
   return children.every(isEmptyNode);
 }
 
@@ -119,6 +125,57 @@ export default function ReactParser({
     replace(domNode) {
       if (domNode instanceof Element && domNode.attribs) {
         if (isEmptyNode(domNode)) return <></>;
+
+        if (hasClass(domNode, "soet_slider")) {
+          return <SchoolBannerSlider node={domNode} options={options} />;
+        }
+
+        if (hasClass(domNode, "counter") && domNode.attribs["data-target"]){
+          const { "data-count": start, "data-target": target } = domNode.attribs;
+
+          return (
+            <div {...attributesToProps(domNode.attribs)}>
+              {domToReact(domNode.children as any, {
+                replace: (child) =>
+                  child instanceof Element && hasClass(child, "num") ? (
+                    <Counter start={Number(start ?? 0)} target={target} />
+                  ) : undefined,
+              })}
+            </div>
+          );
+        }
+
+        if (domNode.attribs.id === "school_dropdown") {
+          return <SchoolDropdown />;
+        }
+
+        if (domNode.attribs.id === "school_departments") {
+          return <SchoolDepartments data={data?.data?.modular?.departments ?? []} />;
+        }
+
+        if (domNode.attribs.id === "school_mail_info") {
+          return <SchoolInfo />;
+        }
+
+        if (domNode.attribs.id === "school_placements") {
+          return <SchoolPlacements placements={data?.data?.modular?.placements} />;
+        }
+
+        if (hasClass(domNode, "soetplcmnt_logo")) {
+          return <SchoolLogoSlider node={domNode} />;
+        }
+
+        if (domNode.attribs.id === "school_alumni") {
+          return <SchoolAlumni alumni={data?.data?.modular?.alumni} />;
+        }
+
+        if (domNode.attribs.id === "school_happenings") {
+          return <SchoolHappenings happenings={data?.data?.modular?.happenings} />;
+        }
+
+        if (domNode.attribs.id === "school_social_wall") {
+          return <SchoolWall />;
+        }
         
         const emptyTags = [
           "h1",

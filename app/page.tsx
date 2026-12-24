@@ -36,7 +36,7 @@ export default async function Home() {
   const {achievements, placements, alumni, happenings} = data?.modular ?? {}
 
   return (
-    <>
+    <MainWrapper>
       {banners && (
         <HeroBanner data={banners?.bannergroup ?? []}  />
       )}
@@ -84,6 +84,6 @@ export default async function Home() {
       {social_wall && (
         <HomeSocialWall data={social_wall} />
       )}
-    </>
+    </MainWrapper>
   );
 }

@@ -50,7 +50,7 @@ export default function AlumniSlider({ alumni }: { alumni: IAlumniStudent[] }) {
           const video = resolveVideo(person);
 
           return (
-            <SwiperSlide key={person.id} className={expanded === index ? "is-expanded" : ""}>
+            <SwiperSlide key={person.id ?? `${person.name}-${index}`} className={expanded === index ? "is-expanded" : ""}>
               <figure>
                 {person.image_thumbnail && (
                   <img src={person.image_thumbnail} alt={person.name} className="img-fluid" />
