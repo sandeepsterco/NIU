@@ -24,7 +24,7 @@ export default function HeaderWrapper({children}:{children:React.ReactNode}){
     }, [])
 
     return(
-        <header className={`${isHome ? "home_header" : isSchoolInner ? 'schol_header inner_header' : ''} ${sticky ? "sticky" : ""}`}>
+        <header className={`${isHome ? "home_header" : isSchoolInner ? 'schol_header inner_header' : 'inner_header'} ${sticky ? "sticky" : ""}`}>
             <div className={`${isHome ? 'container-fluid' : 'container-md'}`}>
                 {children}
             </div>
