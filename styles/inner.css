@@ -4583,8 +4583,8 @@
   color: var(--color_white);
   font-weight: var(--font_300);
 }
-.program_faq .accordion-item .accordion-button:after {
-  background-image: url(/images/icons/faq_plus_icon.svg);
+.program_faq .accordion-item .accordion-button::after {
+  background-image: url('/images/icons/faq_plus_icon.svg');
   background-repeat: no-repeat;
   background-position: left;
   position: absolute;

@@ -151,6 +151,13 @@ export default async function Header() {
             </li>
           );
         })}
+        <ShowOn page="inner">
+          <li className="nav-item">
+            <a href="#0" className="nav-link hemburgure">
+              <img src="/images/icons/hemburgure-icon.svg" alt="menu" />
+            </a>
+          </li>
+        </ShowOn>
       </ul>
       <div className="hembugrside_menu">
         <div className="close_icon">
