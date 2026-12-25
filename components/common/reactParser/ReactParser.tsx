@@ -9,7 +9,7 @@ import Image from "next/image";
 import CmsEnhancer from "../CmsEnhancer";
 import ProgramDetailCard from "./programs/ProgramDetailCard";
 import SchoolBannerSlider from "./school/SchoolBannerSlider";
-import {hasClass } from "./school/domUtils";
+import {findAll, hasClass } from "./school/domUtils";
 import SchoolDropdown from "./school/SchoolDropdown";
 import Counter from "../Counter";
 import SchoolDepartments from "./school/SchoolDepartments";
@@ -19,6 +19,8 @@ import SchoolLogoSlider from "./school/SchoolLogoSlider";
 import SchoolAlumni from "./school/SchoolAlumni";
 import SchoolHappenings from "./school/SchoolHappenings";
 import SchoolWall from "./school/SchoolWall";
+import LeadershipsData from "./school/LeadershipsData";
+import VideoFigure from "./video/VideoFigure";
 
 interface ProgramsSearchParams {
   search?: string;
@@ -145,6 +147,10 @@ export default function ReactParser({
           );
         }
 
+        if (domNode.name === "figure" && findAll(domNode, (el) => hasClass(el, "play-btn")).length) {
+          return <VideoFigure node={domNode} options={options} />;
+        }
+
         if (domNode.attribs.id === "school_dropdown") {
           return <SchoolDropdown />;
         }
@@ -175,6 +181,10 @@ export default function ReactParser({
 
         if (domNode.attribs.id === "school_social_wall") {
           return <SchoolWall />;
+        }
+
+        if (domNode.attribs.id === "leaderships_grid") {
+          return <LeadershipsData />;
         }
         
         const emptyTags = [

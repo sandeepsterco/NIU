@@ -5,7 +5,6 @@ import Header from "@/components/layouts/header/Header";
 import Footer from "@/components/layouts/footer/Footer";
 import SmoothScroll from "@/lib/SmoothScroll";
 import '@/styles/globals.css';
-import MainWrapper from "@/components/layouts/MainWrapper";
 
 const poppins = Poppins({
   weight: ["400", "500", "600", "700"],

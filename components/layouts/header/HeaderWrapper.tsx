@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useState } from "react"
+import SideMenu from "./sideMenu/SideMenu";
 
 export default function HeaderWrapper({children}:{children:React.ReactNode}){
     const [sticky, setSticky] = useState(false);
@@ -28,6 +29,9 @@ export default function HeaderWrapper({children}:{children:React.ReactNode}){
             <div className={`${isHome ? 'container-fluid' : 'container-md'}`}>
                 {children}
             </div>
+            {isHome && (
+                <SideMenu />
+            )}
         </header>
     )
 }

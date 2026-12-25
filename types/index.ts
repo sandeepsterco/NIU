@@ -77,3 +77,11 @@ export interface ISchoolDepartment{
   slug:string;
   display_order:number | null;
 }
+
+export interface ILeadership{
+  name:string;
+  designation:string;
+  image:string;
+  slug:string;
+  id:number;
+}
