@@ -28,6 +28,7 @@ import CmsBannerSlider from "./cms/CmsBannerSlider";
 import CmsLaboratorySlider from "./sliders/CmsLaboratorySlider";
 import CmsLibrarySlider from "./sliders/CmsLibrarySlider";
 import CampusStack from "../campusStack/CampusStack";
+import CmsNssTabs from "./CmsNssTabs";
 
 interface ProgramsSearchParams {
   search?: string;
@@ -180,6 +181,10 @@ export default function ReactParser({
               {domToReact(domNode.children as any, options)}
             </CampusStack>
           );
+        }
+
+        if (hasClass(domNode, "nss-sec-grid")) {
+          return <CmsNssTabs node={domNode} options={options} />;
         }
 
         if (domNode.attribs.id === "school_dropdown") {

@@ -1,4 +1,4 @@
-.campus_life {
+/* .campus_life {
   padding-top: 18rem;
   overflow: hidden;
 }
@@ -143,7 +143,7 @@
   .campus_wrapper .campus_item > figure figcaption {
     padding-block: 7.7rem 17rem;
   }
-} /*-----2150px-end----------*/
+} 
 @media (max-width: 1750px) {
   .campus_life {
     padding-top: 15rem;
@@ -201,19 +201,18 @@
     font-weight: var(--font_normal);
     padding-block: 0.8rem;
   }
-} /*-----1750px-end----------*/
+} 
 @media (max-width: 1399px) {
-} /*-----1399px-end----------*/
+} 
 @media (max-width: 1280px) {
-} /*-----1280px-end----------*/
+}
 @media (max-width: 1199px) {
-} /*-----1199px-end----------*/
+} 
 @media (max-width: 991px) {
-} /*-----991px-end----------*/
+}
 @media (max-width: 767px) {
-} /*-----767px-end----------*/
+}
 @media (max-width: 575px) {
-} /*-----575px-end----------*/
+}
 @media (max-width: 350px) {
-} /*-----350px-end----------*/
-/*----campus_life-css-end----*/
+} */

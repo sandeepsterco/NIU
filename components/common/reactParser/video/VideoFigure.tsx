@@ -8,6 +8,12 @@ import {
 import FancyboxFigure from "./FancyboxFigure";
 import { findAll, hasClass } from "../school/domUtils";
 
+// empty, or an unfilled {video_url} placeholder
+const clean = (value?: string) => {
+  const v = (value ?? "").trim();
+  return v.startsWith("{") ? "" : v;
+};
+
 // CMS video figure: "Play Video" opens an mp4 or YouTube link in Fancybox
 export default function VideoFigure({
   node,
@@ -17,9 +23,15 @@ export default function VideoFigure({
   options: HTMLReactParserOptions;
 }) {
   const [source] = findAll(node, (el) => el.name === "source");
-  const src = source?.attribs.src?.trim() ?? "";
-  // empty, or an unfilled {video_url} placeholder
-  const hasVideo = src !== "" && !src.startsWith("{");
+  const [holder] = findAll(node, (el) => "data-video-url" in el.attribs || "data-video" in el.attribs);
+
+  const raw =
+    clean(source?.attribs.src) ||
+    clean(holder?.attribs["data-video-url"]) ||
+    clean(holder?.attribs["data-video"]);
+  // "uploads/a.mp4" -> "/uploads/a.mp4"
+  const src = !raw || /^(https?:|\/)/i.test(raw) ? raw : `/${raw}`;
+  const hasVideo = src !== "";
 
   return (
     <FancyboxFigure {...attributesToProps(node.attribs)}>
@@ -28,6 +40,8 @@ export default function VideoFigure({
           if (child instanceof Element) {
             // the old popup is not needed with Fancybox
             if (child.attribs.id === "light" || child.attribs.id === "fade") return <></>;
+
+            if (!hasVideo && hasClass(child, "vid_icons")) return <></>;
 
             if (hasClass(child, "play-btn")) {
               return hasVideo ? (

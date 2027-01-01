@@ -3,7 +3,6 @@
 import { useRef, type ComponentProps } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useLenis } from "lenis/react";
 import { useGSAP } from "@gsap/react";
 import "@/components/pages/homepage/campusLife/homeCampusLife.css";
 
@@ -11,7 +10,6 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function CampusStack(props: ComponentProps<"section">) {
   const sectionRef = useRef<HTMLElement>(null);
-  useLenis(() => ScrollTrigger.update());
 
   useGSAP(
     () => {
@@ -20,17 +18,21 @@ export default function CampusStack(props: ComponentProps<"section">) {
       const wrappers = gsap.utils.toArray<HTMLElement>(".campus_wrapper", section);
       if (!head || !wrappers.length) return;
 
+      // HTML ke data-* se settings, nahi diya to default
+        const { pinTop = "150", headGap = "20", scaleStep = "0.04", stackStep = "20" } = section.dataset;
+
       // Card pinned heading ke just neeche rukega
-      const getHeaderOffset = () => head.getBoundingClientRect().height - 20;
+      const getHeaderOffset = () => head.getBoundingClientRect().height - Number(headGap);
 
       // 1. Heading pin
       ScrollTrigger.create({
         trigger: head,
-        start: "top 150px",
+        start: `top ${pinTop}px`,
         endTrigger: section,
         end: "bottom bottom",
         pin: true,
         pinSpacing: false,
+        anticipatePin: 1,
       });
 
       wrappers.forEach((wrapper, i) => {
@@ -50,13 +52,13 @@ export default function CampusStack(props: ComponentProps<"section">) {
         const card = wrapper.querySelector<HTMLElement>(".campus_item");
         if (card && i < wrappers.length - 1) {
           gsap.to(card, {
-            scale: 1 - (wrappers.length - i) * 0.04,
+            scale: 1 - (wrappers.length - i) * Number(scaleStep),
             transformOrigin: "top center",
             ease: "none",
             scrollTrigger: {
               trigger: wrappers[i + 1],
               start: "top bottom",
-              end: () => `top ${getHeaderOffset() + (i + 1) * 20}px`,
+              end: () => `top ${getHeaderOffset() + (i + 1) * Number(stackStep)}px`,
               scrub: true,
               invalidateOnRefresh: true,
             },
