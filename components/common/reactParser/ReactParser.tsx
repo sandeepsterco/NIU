@@ -29,6 +29,7 @@ import CmsLaboratorySlider from "./sliders/CmsLaboratorySlider";
 import CmsLibrarySlider from "./sliders/CmsLibrarySlider";
 import CampusStack from "../campusStack/CampusStack";
 import CmsNssTabs from "./CmsNssTabs";
+import ContactList from "./cms/ContactList";
 
 interface ProgramsSearchParams {
   search?: string;
@@ -231,6 +232,10 @@ export default function ReactParser({
           return <SchoolResearch research={data?.data?.modular?.research} />;
         }
 
+        if (domNode.attribs.id === "contact_list") {
+          return <ContactList />;
+        }
+
         
         
         const emptyTags = [
@@ -368,7 +373,7 @@ export default function ReactParser({
   return (
     <div id={containerId}>
       {parse(sanitizedHtml, options)}
-      {/* <CmsEnhancer containerId={containerId} /> */}
+      <CmsEnhancer containerId={containerId} />
     </div>
   );
 }

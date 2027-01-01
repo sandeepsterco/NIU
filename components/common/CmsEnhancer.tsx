@@ -68,12 +68,6 @@ export default function CmsEnhancer({ containerId }: { containerId: string }) {
         cleanupFns.push(() => wrap.removeEventListener("mouseleave", reset));
       });
 
-      // Initialize tabs
-      if (root.querySelector(".tabbed-content")) {
-        // InitTabs(root);
-      }
-
-
       // cleanupFns.push(scheduleRefreshAOSSequence());
     }
 

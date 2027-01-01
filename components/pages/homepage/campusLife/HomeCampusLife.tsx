@@ -10,7 +10,6 @@ import "./homeCampusLife.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-// Static for now, will come from the API later
 const menu = ["Clubs & Societies", "NCC", "Cultural Activities", "NSS"];
 
 interface IAdditionInfo {
