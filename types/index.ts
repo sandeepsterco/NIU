@@ -85,3 +85,16 @@ export interface ILeadership{
   slug:string;
   id:number;
 }
+
+export interface IFacilities{
+  image:string;
+  alt:string;
+  title:string;
+}
+
+export interface IResearch{
+  research_image:string;
+  image_alt_text:string;
+  research_title:string;
+  research_link:string;
+}

@@ -1,5 +1,9 @@
 /* DONT REPLACE */
 
+sup {
+    top: -.5em;
+}
+
 .hasPlus_{
   display:none;
 }
@@ -118,7 +122,6 @@ sub, sup {
     overflow-anchor: none;
     transition: var(--bs-accordion-transition);
 }
-
 /* DONT REPLACE */
 
 

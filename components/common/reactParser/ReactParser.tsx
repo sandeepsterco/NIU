@@ -21,6 +21,13 @@ import SchoolHappenings from "./school/SchoolHappenings";
 import SchoolWall from "./school/SchoolWall";
 import LeadershipsData from "./school/LeadershipsData";
 import VideoFigure from "./video/VideoFigure";
+import SchoolAccreditations from "./school/SchoolAccreditations";
+import SchoolFacilities from "./school/SchoolFacilities";
+import SchoolResearch from "./school/SchoolResearch";
+import CmsBannerSlider from "./cms/CmsBannerSlider";
+import CmsLaboratorySlider from "./sliders/CmsLaboratorySlider";
+import CmsLibrarySlider from "./sliders/CmsLibrarySlider";
+import CampusStack from "../campusStack/CampusStack";
 
 interface ProgramsSearchParams {
   search?: string;
@@ -147,8 +154,32 @@ export default function ReactParser({
           );
         }
 
+        if (hasClass(domNode, "nba_logo")) {
+          return <SchoolAccreditations node={domNode} />;
+        }
+
+        if (hasClass(domNode, "home_slide")) {
+          return <CmsBannerSlider node={domNode} options={options} />;
+        }
+
+        if (hasClass(domNode, "laboratory_slider")) {
+          return <CmsLaboratorySlider node={domNode} options={options} />;
+        }
+
         if (domNode.name === "figure" && findAll(domNode, (el) => hasClass(el, "play-btn")).length) {
           return <VideoFigure node={domNode} options={options} />;
+        }
+
+        if (hasClass(domNode, "acadmic_lib_slider")) {
+            return <CmsLibrarySlider node={domNode} />;
+          }
+
+        if (hasClass(domNode, "campus_life") && findAll(domNode, (el) => hasClass(el, "campus_wrapper")).length) {
+          return (
+            <CampusStack {...attributesToProps(domNode.attribs)}>
+              {domToReact(domNode.children as any, options)}
+            </CampusStack>
+          );
         }
 
         if (domNode.attribs.id === "school_dropdown") {
@@ -186,6 +217,16 @@ export default function ReactParser({
         if (domNode.attribs.id === "leaderships_grid") {
           return <LeadershipsData />;
         }
+
+        if (domNode.attribs.id === "school_facilities") {
+          return <SchoolFacilities facilities={data?.data?.modular?.facilities} />;
+        }
+
+        if (domNode.attribs.id === "school_research") {
+          return <SchoolResearch research={data?.data?.modular?.research} />;
+        }
+
+        
         
         const emptyTags = [
           "h1",
@@ -322,7 +363,7 @@ export default function ReactParser({
   return (
     <div id={containerId}>
       {parse(sanitizedHtml, options)}
-      <CmsEnhancer containerId={containerId} />
+      {/* <CmsEnhancer containerId={containerId} /> */}
     </div>
   );
 }

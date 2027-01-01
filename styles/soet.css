@@ -1,3 +1,24 @@
+/* ===========DONT UPDATE================== */
+
+
+/* accreditation slider */
+.about_soet .nba_logo{min-width: 0;}
+.about_soet .nba_logo .swiper{width: 100%;min-width: 0; padding-left: 3rem;}
+.about_soet .nba_logo .swiper-wrapper{align-items: flex-end;}
+.about_soet .nba_logo figure{margin-bottom: 1rem;}
+
+@media (max-width:767px) {
+    .about_soet .nba_grid{grid-template-columns: minmax(0, 1fr); grid-gap: 3rem;}
+    .about_soet .nba_logo{padding-left: 0; margin-right: 0;}
+    .about_soet .nba_logo::before{display: none;}
+    .about_soet .abtsoet_inner{padding-right: 0;}
+    .about_soet .abtsoet_inner figure>img{min-height: 36rem; object-fit: cover;}
+    .about_soet figure>figcaption{padding: 0 2rem 2rem;}
+    .about_soet figure>figcaption p{max-width: 100%;}
+}
+
+/* ===========DONT UPDATE================== */
+
 .soetmain_banner{position: relative;}
 .soetmain_banner .swiper-slide{position: relative;}
 .soetmain_banner .swiper-slide::before{position: absolute; left: 0; top: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(237, 221, 83, 0) 100%); width: 100%; height: 30.6%; content: ""; opacity: 0.8;}

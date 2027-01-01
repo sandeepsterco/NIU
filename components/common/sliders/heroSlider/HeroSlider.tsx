@@ -19,6 +19,7 @@ export type HeroSlide = {
   date?: string;
   category?: string;
   link?: string;
+  subTitle?: ReactNode;
 };
 
 type HeroSliderProps = {
@@ -113,8 +114,16 @@ export default function HeroSlider({
                 </div>
               ) : (
                 <div className="caption">
-                  <div className="heading">{slide.title}</div>
-                  {slide.description && <p>{slide.description}</p>}
+                  {slide.subTitle &&
+                    (typeof slide.subTitle === "string" ? (
+                      <p className="subTitle" dangerouslySetInnerHTML={{ __html: slide.subTitle }} />
+                    ) : (
+                      <p className="subTitle">{slide.subTitle}</p>
+                    ))}
+                  {slide?.title && (
+                    <div className="heading">{slide.title}</div>
+                  )}
+                  {slide?.description && <p>{slide.description}</p>}
                 </div>
               )}
             </div>
