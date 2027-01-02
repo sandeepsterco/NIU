@@ -9,7 +9,8 @@ export default function HeaderWrapper({children}:{children:React.ReactNode}){
     const pathname = usePathname();
 
     const isHome = pathname === "/";
-    const isSchoolInner = pathname.includes('school') && !pathname.includes('schools')
+    const isSchoolInner = pathname.includes('school') && !pathname.includes('schools');
+    const isDepartmentInner = pathname.includes('department') && !pathname.includes('departments');
 
     useLayoutEffect(()=>{
         const handleScroll = ()=>{
@@ -53,7 +54,7 @@ useEffect(()=>{
 }, [pathname])
 
     return(
-        <header className={`${isHome ? "home_header" : isSchoolInner ? 'schol_header inner_header' : 'inner_header'} ${sticky ? "sticky" : ""}`} >
+        <header className={`${isHome ? "home_header" : isSchoolInner ? 'schol_header inner_header' : isDepartmentInner ? 'schol_header inner_header' : 'inner_header'} ${sticky ? "sticky" : ""}`} >
             <div className={`${isHome ? 'container-fluid' : 'container-md'}`}>
                 {children}
             </div>

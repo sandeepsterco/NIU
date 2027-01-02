@@ -30,6 +30,11 @@ import CmsLibrarySlider from "./sliders/CmsLibrarySlider";
 import CampusStack from "../campusStack/CampusStack";
 import CmsNssTabs from "./CmsNssTabs";
 import ContactList from "./cms/ContactList";
+import ContactusForm from "./cms/ContactusForm";
+import DepartmentDropdown from "./department/DepartmentDropdown";
+import CmsReadMoreLess from "./CmsReadMoreLess";
+import DepartmentHomePrograms from "./department/DepartmentHomePrograms";
+import DepartmentHomeFaculty from "./department/DepartmentHomeFaculty";
 
 interface ProgramsSearchParams {
   search?: string;
@@ -141,6 +146,10 @@ export default function ReactParser({
           return <SchoolBannerSlider node={domNode} options={options} />;
         }
 
+        if (hasClass(domNode, "depcse_slider")) {
+          return <SchoolBannerSlider node={domNode} options={options} />;
+        }
+
         if (hasClass(domNode, "counter") && domNode.attribs["data-target"]){
           const { "data-count": start, "data-target": target } = domNode.attribs;
 
@@ -192,6 +201,10 @@ export default function ReactParser({
           return <SchoolDropdown />;
         }
 
+        if (domNode.attribs.id === "department_dropdown") {
+          return <DepartmentDropdown />;
+        }
+
         if (domNode.attribs.id === "school_departments") {
           return <SchoolDepartments data={data?.data?.modular?.departments ?? []} />;
         }
@@ -236,7 +249,21 @@ export default function ReactParser({
           return <ContactList />;
         }
 
-        
+        if (domNode.attribs.id === "contact_form") {
+          return <ContactusForm />;
+        }
+
+        if (domNode.attribs.id === "department_home_programs") {
+          return <DepartmentHomePrograms programs={data?.data?.modular?.programs} />;
+        }
+
+        if (domNode.attribs.id === "department_home_faculty") {
+          return <DepartmentHomeFaculty faculty={data?.data?.modular?.faculty} />;
+        }
+
+        if (hasClass(domNode, "read_more_less")) {
+          return <CmsReadMoreLess node={domNode} options={options} />;
+        }
         
         const emptyTags = [
           "h1",

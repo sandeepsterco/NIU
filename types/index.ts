@@ -98,3 +98,23 @@ export interface IResearch{
   research_title:string;
   research_link:string;
 }
+
+export interface IProgram{
+  name:string;
+  duration:string;
+  image:string;
+  logo:string;
+  short_description:string;
+  fees:string;
+  brochure:string;
+  type:string;
+  degree:string;
+  schools:string;
+}
+
+export interface IFaculty{
+  name:string;
+  designation:string;
+  image:string;
+  slug:string;
+}
